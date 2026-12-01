@@ -4,16 +4,7 @@ using UnityEngine.Events;
 
 namespace Stardust
 {
-    /// <summary>
-    /// One floating island. Listens to its three slots and runs the life succession:
-    ///   ground filled  -> "Moss"
-    ///   water filled   -> "Plants", then after waterLifeDelay -> "WaterLife"
-    ///   crystal filled -> "Lotus"   (only after ground and water)
-    /// When all three are filled the island is alive.
-    ///
-    /// A fast fragment (thrown hard, or the optional violent break) RUINS the island it hits: life withers, the three slots are empty
-    /// again, and the island's rock / ice / crystal burst back out as fragments, so the Builder can rebuild it.
-    /// </summary>
+    // rock -> moss, ice -> plants, crystal -> lotus; all three = alive
     public class Island : MonoBehaviour
     {
         public IslandSlot groundSlot;
@@ -24,20 +15,20 @@ namespace Stardust
 
         [Header("Ruin (hit by a fast fragment)")]
         public ParticleSystem damageEffect;
-        [Tooltip("Spawned back out of a ruined island, one per filled slot (set by the scene builder).")]
+        [Tooltip("Spawned back out when the island is ruined.")]
         public MaterialFragment rockPrefab, icePrefab, crystalPrefab;
-        [Tooltip("Where the scattered fragments drift to afterwards (the Builder's gathering point).")]
+        [Tooltip("Fallback drift target.")]
         public Transform driftTarget;
         public float scatterSpeed = 0.6f;
-        [Tooltip("Ignore further hits for this long after a ruin (several fragments arrive together).")]
+        [Tooltip("Ignore hits for this long after a ruin.")]
         public float ruinCooldown = 1.5f;
 
-        [Header("Where its materials float (above the island, on the Builder's side)")]
-        [Tooltip("Height of the floating materials above the island's centre (metres, at island scale 1).")]
+        [Header("Floating materials")]
+        [Tooltip("Height above the island.")]
         public float hoverHeight = 0.24f;
-        [Tooltip("How far the floating materials sit from the island's centre toward the Builder (metres, island scale 1).")]
+        [Tooltip("Offset toward the Builder.")]
         public float hoverInset = 0.2f;
-        [Tooltip("Gap between the rock, the ice and the crystal (metres, island scale 1).")]
+        [Tooltip("Gap between the three materials (island scale 1).")]
         public float hoverGap = 0.08f;
 
         public UnityEvent onAlive;
@@ -49,10 +40,7 @@ namespace Stardust
         float _lastRuin = -99f;
         Transform _hover;
 
-        /// <summary>
-        /// The spot this island's materials float at: above the island, slightly toward where the Builder stands, so
-        /// they are within reach. Each material keeps its own place in a row: rock left, ice middle, crystal right.
-        /// </summary>
+        // where its materials float
         public Transform HoverPoint
         {
             get
@@ -65,21 +53,19 @@ namespace Stardust
                 to = to.sqrMagnitude > 1e-4f ? to.normalized : Vector3.back;
                 float s = transform.lossyScale.x;
                 _hover = new GameObject("HoverPoint").transform;
-                // facing the Builder: its right is the Builder's right
                 _hover.SetPositionAndRotation(c + to * hoverInset * s + Vector3.up * hoverHeight * s, Quaternion.LookRotation(-to, Vector3.up));
                 _hover.SetParent(transform, true);
                 return _hover;
             }
         }
 
-        /// <summary>World offset from <see cref="HoverPoint"/> for one material (rock left, ice middle, crystal right).</summary>
+        // rock left, ice middle, crystal right
         public Vector3 HoverOffset(MaterialType type)
         {
             int i = type == MaterialType.Rock ? -1 : type == MaterialType.Ice ? 0 : 1;
             return HoverPoint.right * (i * hoverGap * transform.lossyScale.x);
         }
 
-        /// <summary>Send a fragment to float at its place above this island.</summary>
         public void SendToHover(MaterialFragment f, Vector3 velocity) => f.Launch(velocity, HoverPoint, HoverOffset(f.type));
 
         void OnEnable()
@@ -88,7 +74,7 @@ namespace Stardust
             if (waterSlot) waterSlot.onFilled.AddListener(OnWater);
             if (lifeSlot) lifeSlot.onFilled.AddListener(OnLife);
             if (lifeSlot && !(waterSlot && waterSlot.IsFilled))
-                lifeSlot.gameObject.SetActive(false); // crystal slot appears once there is water
+                lifeSlot.gameObject.SetActive(false); // shown once there is water
         }
 
         void OnDisable()
@@ -126,7 +112,6 @@ namespace Stardust
             }
         }
 
-        /// <summary>Hit by a fast fragment (violent break). Ruins the island if anything was built on it.</summary>
         public void TakeDamage(Vector3 point)
         {
             Burst(point, 30);
@@ -138,13 +123,12 @@ namespace Stardust
             _lastRuin = Time.time;
             WasRuined = true;
 
-            StopAllCoroutines();                       // a pending "WaterLife" stage must not regrow
+            StopAllCoroutines();
             life?.Wither();
             if (groundSlot) groundSlot.ResetSlot();
             if (waterSlot) waterSlot.ResetSlot();
             if (lifeSlot) { lifeSlot.ResetSlot(); lifeSlot.gameObject.SetActive(false); }   // back once there is water
 
-            // what the island was made of bursts back out
             if (ground) Scatter(rockPrefab, point);
             if (water) Scatter(icePrefab, point);
             if (lotus) Scatter(crystalPrefab, point);
@@ -184,7 +168,6 @@ namespace Stardust
             transform.position = home;
         }
 
-        /// <summary>Lets life grow on its own (used when seeds drift across a bridge to island 2).</summary>
         public void PlayAll()
         {
             life?.PlayStageByName("Moss");

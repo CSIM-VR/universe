@@ -1,6 +1,4 @@
-// Small stylized lake for the island prototype (URP, Quest friendly: no depth / opaque texture, single-pass stereo).
-// Made for Unity's cylinder mesh (radius 0.5 in object space): deep colour in the middle, lighter towards the shore,
-// slow drifting ripples that catch the starlight, a sky-tinted fresnel sheen and a soft foam line at the edge.
+// Small stylized lake for Unity's cylinder mesh: deep centre, light shore, slow ripples, foam edge. URP.
 Shader "Stardust/StylizedWater"
 {
     Properties

@@ -3,15 +3,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// All the game's sound in one place. Finds the gameplay objects at Start and listens to their events,
-    /// so nothing else has to know about audio:
-    ///   ambience per role (cross-fades on the switch), switch whoosh, asteroid hits / taps / violent break,
-    ///   island ruined / alive, attract hum, grab, rock placed, ice pouring, water filled, crystal planted,
-    ///   life growing, the reveal chord.
-    /// Clips are placeholder sounds in Assets/_Project/Audio. Replace a .wav with a
-    /// real sound of the same name and it is used automatically.
-    /// </summary>
+    // all game sounds
     public class SoundDirector : MonoBehaviour
     {
         [Header("Ambience (loops)")]
@@ -124,7 +116,6 @@ namespace Stardust
         void Update()
         {
             float dt = Time.deltaTime;
-            // ambience follows the role; quieter during the reveal
             bool destroyer = _switcher && _switcher.Current == Role.Destroyer;
             float amb = _revealed ? ambVolume * 0.4f : ambVolume;
             _ambA.volume = Mathf.MoveTowards(_ambA.volume, destroyer ? 0f : amb, dt * 0.5f);
@@ -166,7 +157,6 @@ namespace Stardust
             Play(reveal, Vector3.zero, 0.8f, spatial: false);
         }
 
-        /// <summary>One-shot sound at a world position (or 2D when spatial is false).</summary>
         public static void PlayAt(AudioClip clip, Vector3 pos, float volume, bool spatial = true)
         {
             if (_instance) _instance.Play(clip, pos, volume, spatial);
@@ -187,7 +177,7 @@ namespace Stardust
             src.Play();
         }
 
-        // the Destroyer rig is 20x bigger: scale the audible distances with it
+        // scale distances with the rig
         static void Fit(AudioSource s, float scale)
         {
             s.minDistance = 1.5f * scale;

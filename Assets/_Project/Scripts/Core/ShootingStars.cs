@@ -2,10 +2,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Every few seconds a shooting star streaks across the upper sky, far from the player (a short glowing trail).
-    /// One reused 2-point LineRenderer (always a straight streak), so it costs almost nothing on Quest. Silent on purpose (space is quiet).
-    /// </summary>
+    // occasional shooting star
     public class ShootingStars : MonoBehaviour
     {
         public Material trailMaterial;
@@ -14,15 +11,14 @@ namespace Stardust
         [Tooltip("Distance from the camera (metres).")]
         public float distance = 350f;
         public float trailWidth = 1.6f;
-        [Tooltip("Length of the glowing tail, as a fraction of the whole path.")]
+        [Tooltip("Tail length (fraction of the path).")]
         public float tailLength = 0.35f;
         public Color colour = new(0.85f, 0.92f, 1f, 1f);
-        [Tooltip("Degrees left/right of where the player looks that a streak may appear.")]
+        [Tooltip("Max degrees from where the player looks.")]
         public float viewSpread = 50f;
         [Tooltip("Height above the horizon (degrees) where streaks start.")]
         public Vector2 elevation = new(15f, 40f);
 
-        // a straight 2-point line (head + tail) slid along a straight path: never kinks, unlike a TrailRenderer
         LineRenderer _line;
         float _next, _t0, _dur;
         Vector3 _from, _to;
@@ -64,7 +60,6 @@ namespace Stardust
                 _next = Time.time + Random.Range(interval.x, interval.y);
                 return;
             }
-            // head runs 0..1, tail follows; the head stops at the end so the tail catches up and the streak fades out
             float head = Mathf.Min(k, 1f), tail = Mathf.Max(0f, k - tailLength);
             _line.SetPosition(0, Vector3.Lerp(_from, _to, head));
             _line.SetPosition(1, Vector3.Lerp(_from, _to, tail));
@@ -74,8 +69,7 @@ namespace Stardust
 
         void Launch(Transform cam)
         {
-            // a point in the sky roughly where the player is looking (so they actually see it), then a short slanted
-            // straight path across it
+            // somewhere the player is looking
             var centre = cam.position;
             var fwd = cam.forward;
             fwd.y = 0f;

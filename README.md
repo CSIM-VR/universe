@@ -1,68 +1,89 @@
 # Stardust (Unity VR)
 
-A VR experience with two Virtual Subjectivenesses in one world: the **Destroyer** breaks dead asteroids to free rock, ice and crystal; the **Builder** uses them to bring floating islands to life.
+A VR experience with two Virtual Subjectivenesses (VS) in one Virtual Environment (VE). The Destroyer breaks dead asteroids to free rock, ice and crystal. The Builder uses them to bring floating islands to life.
 
-Unity 6.6 (exact build in `ProjectSettings/ProjectVersion.txt`) · URP · Meta XR SDK · Meta Quest 3 with controllers
+Unity 6.6(6000.6.4f1), URP, Meta XR SDK, Meta Quest 3 with controllers.
 
----
+## The two VSs
 
-## At a glance
+|      | VS1: Destroyer                                                    | VS2: Builder                                                                         |
+| ---- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Who  | A giant (x20). The game starts here.                              | Human size, standing among the islands.                                              |
+| Sees | Asteroids within reach, the islands far below like a small model. | The islands up close (grass, lake, creatures), the asteroids high in the sky.        |
+| Does | Punches asteroids open with blue hands to free the materials.     | Pulls, grabs and places the materials with gold hands, pours water, plants crystals. |
+| Feel | Power, low and dark ambience.                                     | Care and detail, warmer ambience.                                                    |
 
-**Two Virtual Subjectivenesses (VS)**
+Both VSs are in the same VE, just at a different size: the giant looks down at the islands, the Builder looks up at the asteroids they broke. You switch once. The screen fades to black, a title card says "VS2 - THE BUILDER", and you continue as the Builder. A faint glowing copy of the giant's hands stays up by the asteroids.
 
-|      | **Destroyer**                                                                                                | **Builder**                                                                                  |
-| ---- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Who  | A giant (×20); the game starts here                                                                          | Human size, standing among the islands                                                       |
-| Sees | Asteroids within reach; the islands as a tiny model at your feet; glowing veins inside the asteroids (x-ray) | Asteroids high in the sky; the islands up close: grass, lake, creatures                      |
-| Does | Punches asteroids open with **blue hands of light** to free the materials                                    | Pulls, grabs and places fragments with **gold hands of light**; pours water, plants crystals |
-| Feel | Power; low, dark ambience                                                                                    | Care and detail; warmer ambience                                                             |
+## Flow
 
-**One world, two VSs**: both roles see the same world at a different size. The giant looks down at the islands like a tiny model at their feet; the Builder looks up at the asteroids they broke, now huge above them. The switch is **one transition**: the screen fades to black, a title card (**TRANSITION · VS2 · THE BUILDER**) appears, and you arrive as the Builder. The role you leave stays behind as a faint glowing echo. Destruction gives the material for creation; at the end, threads of light show the two were never separate.
+1. Destroyer: punch each of the 3 asteroids 3 times (rock, then ice, then crystal). That gives 9 pieces, exactly enough for the 3 islands. Then press A / B or touch the gold cube to become the Builder. There is no way back.
+2. Builder: the 3 islands are around you (left, front, right), each with its rock, ice and crystal floating above it. Put the rock in the gold ring, pour the ice into the blue ring, hold the crystal still in the violet ring.
+3. Reveal: starts by itself when all 3 islands are alive. Threads of light connect each island to its asteroid, and the closing line appears: "Were we ever truly separate?"
 
-**Flow (3 steps)**
+What grows:
 
-1. **Destroyer:** punch each of the 3 asteroids 3 times: rock → ice → crystal (9 pieces, exactly enough for 3 islands). Press A / B (or touch the gold gem) for the transition to VS2. It is one-way.
-2. **Builder:** the 3 islands are around you, within a half step (left, front, right); each one's rock, ice and crystal float right above it. Give each island rock → gold ring, ice → blue ring, crystal → violet ring.
-3. **Reveal** (automatic when all 3 islands are alive): the world stands still, threads of light link each island to its asteroid. _"Were we ever truly separate?"_
+- Rock: soil, grass, small flowers
+- Ice: lake, reeds, bushes, mushrooms, butterflies, then a stream and waterfall, then fish and dragonflies
+- Crystal: lotus, lily pads, trees, fireflies
+- All 3 islands alive: a deer of light that jumps between the islands
 
-**What grows on each island**
+## Usability and interfaces
 
-- **Rock:** soil, grass, small flowers
-- **Ice:** lake, reeds, bushes, mushrooms, butterflies → stream and waterfall → fish and dragonflies
-- **Crystal:** lotus, lily pads, trees, fireflies
-- **All 3 islands alive:** a deer of light that leaps between the islands
+Controls: trigger = pull / punch, grip = grab, A / B or touch the gold cube = switch to VS2 (once), hold MENU for 2 s = restart.
 
-**Look and sound**
+How the interface helps each role:
 
-- Nebula sky with twinkling stars and silent shooting stars.
-- A space ambience for each role that cross-fades on the switch, plus sounds for punching, pulling, placing, pouring, growing, an island coming alive and the ending.
+- The hands show who you are: big blue hands for the Destroyer, gold hands for the Builder.
+- Destroyer: each hit changes the asteroid's look (rock, ice, crystal, broken) and gives a short vibration. Pressing the trigger near an asteroid also counts as a punch, for players who can't swing hard.
+- Builder: everything is within reach without walking or a joystick. The islands are around you and each island's materials float right above it. The rings use the same colours as the materials (gold rock, blue ice, violet crystal), and the crystal ring only appears once the lake is there, so the order is shown, not explained.
+- Hints stay in the top-left of the view and look the same in every step: role and step, goal, how, progress dots, buttons. When step 1 is done a gold "NEXT" line tells you how to switch. In step 2 each island shows three dots in the material colours.
+- Title cards at the start and at the switch tell you which VS you are in.
+- Hard to get stuck: the switch only works once step 1 is done, so pressing A / B by mistake does nothing. Lost materials come back by themselves, there are always enough to finish, and holding MENU restarts.
 
-**Controls:** trigger = pull / punch · grip = grab · A / B = switch · hold MENU 2 s = restart
+## Global experience
 
-**On-screen hints**
+- Two moods in one story. As the Destroyer you are huge and powerful, with low, dark sound. As the Builder you are small and careful, with warmer sound and small details up close.
+- What you destroy becomes what you build: every piece you punch out of an asteroid ends up as part of an island.
+- Each material makes something grow right away (grass, a lake with fish, a lotus and a tree), and when all three islands are alive a deer of light appears and jumps between them.
+- The same world seen at two sizes: the islands are a small model at the giant's feet, and later the asteroids hang huge above the Builder.
+- The ending ties it together: threads of light link each island to the asteroid it came from, and the closing line asks "Were we ever truly separate?"
+- Look and sound: nebula sky with twinkling stars and shooting stars. Each role has its own ambience, plus sounds for punching, pulling, placing, pouring, growing and the ending.
 
-- A small panel is fixed in the top-left corner of your view. It has the same layout in every step: **role + step** → **GOAL** → **HOW** → **DONE** (progress) → **KEYS**.
-- Destroyer: one dot per opened asteroid (●●○ 2 / 3). When all are open, a gold **► NEXT: press A / B to become the Builder** appears.
-- Builder: three dots per island in the material colours (rock gold, ice blue, crystal violet; grey ring = still missing); an island's name turns gold when it is alive.
-- The game opens on a black **VS1 · THE DESTROYER** card; the transition shows a **VS2 · THE BUILDER** card. At the end only the closing line remains.
+## How it works
 
----
+Everything is in one scene, `Assets/_Project/Scenes/Universe.unity`. Scripts are in `Assets/_Project/Scripts` (Core, Destroyer, Builder).
 
-## Run
+```
+Universe
+├─ GameSystems          GameFlowManager, PerspectiveSwitcher, FragmentKeeper, SwitchButton
+├─ XR Rig (OVRCameraRig)            the player; scaled x20 as Destroyer, x1 as Builder
+│  ├─ CenterEyeAnchor
+│  │  └─ HintCanvas     HudFollow, FlowHints (hints in the top-left)
+│  ├─ LeftHandAnchor / RightHandAnchor
+│  │  ├─ DestroyerHand  HandVelocityTracker, DestroyerButtonAssist, HandPose (blue)
+│  │  └─ BuilderHand    HandVelocityTracker, FragmentAttractor, FragmentGrabber, HandPose (gold)
+│  └─ CentralArtifact   the gold cube, touch to switch
+├─ Asteroids
+│  └─ Asteroid_1..3     Asteroid: Shell / Inside / Core / Broken, one shown at a time
+├─ Islands
+│  └─ Island_1..3       Island, LifeGrowth, Critters
+│     ├─ Slot_Ground_Rock / Slot_Lake_Ice / Slot_Lotus_Crystal    IslandSlot
+│     └─ Life           everything that grows (moss, reeds, bushes, fish, lotus, tree, fireflies)
+├─ Reveal               RevealThreads
+├─ Anchors              where the Builder / Destroyer stand
+├─ Stars, Starlight     sky, ShootingStars
+├─ Audio                SoundDirector
+└─ FadeCanvas           black screen for the transition
+```
 
-1. Clone the repo and open it with **Unity Hub** (same Unity version). If Unity asks, run **Meta XR → Project Setup Tool → Fix All**.
-2. Open `Assets/_Project/Scenes/Universe.unity`.
-3. Press **Play**. The scene is hand-built: change it directly in the Editor (one person edits it at a time).
-   - **Meta XR Simulator** or a Link headset: the controllers drive the rig.
-   - **No headset:** desktop controls. Right-drag = look, WASD / QE = move, wheel = reach, Tab = touch the gem. Destroyer: left click = punch. Builder: Space = pull, left click = grab / let go, R = tilt (pour). Backspace = restart.
+How the parts work together:
 
-## Build for Quest
+1. The game starts in step 1. `PerspectiveSwitcher` (on GameSystems) scales the XR Rig to x20 and turns on the DestroyerHands, so the asteroids are within reach and the islands are far below.
+2. A DestroyerHand hits an Asteroid. `HandVelocityTracker` gives the speed in real m/s, so the x20 scale doesn't matter. A fast hit opens the next layer and spawns a rock, ice or crystal fragment, which drifts to a spot above its island (Asteroid_1 goes to Island_1, and so on).
+3. After the third layer the Asteroid sends `onOpened`. When `GameFlowManager` has counted 3, the switch is unlocked. Pressing A / B (`SwitchButton`) or touching the CentralArtifact asks for it.
+4. `PerspectiveSwitcher` fades to black with FadeCanvas, shows the title card, scales the rig back to x1 and swaps to the BuilderHands. It is the same scene, nothing is loaded or copied, which is why both VSs share one VE.
+5. The BuilderHands pull fragments with the trigger and grab them with the grip. Each IslandSlot accepts one material. The Island turns on the matching part of Life (`LifeGrowth`), and when all three slots are filled it sends `onAlive`.
+6. When `GameFlowManager` has counted 3 alive islands it starts step 3, and `RevealThreads` draws the threads of light.
 
-1. **File → Build Profiles → Meta Quest** (must be the active profile; package name, target API 34 and the scene are already set) → **Build And Run** with the headset plugged in and awake, or **Build** for an `.apk`.
-2. To install an `.apk` yourself: `adb install -r universe.apk` (or drag it into Meta Quest Developer Hub). On the Quest it is under **Unknown sources**.
-
-If the install step fails with "device not found", wake the headset (put it on) and run Build And Run again.
-
----
-
-More: setup details, scene wiring, art pass, assets and troubleshooting are in [docs/DETAILS.md](docs/DETAILS.md).
+Added at runtime (not in the scene): `GlowDeer` (the deer), `RoleEcho` (the glowing copy of the hands you left), `RestartButton` (hold MENU), `ControllerAnchorFallback` (keeps the hands on the controllers). Without a headset, `DesktopRigSimulator` on the XR Rig lets you play with mouse and keyboard.

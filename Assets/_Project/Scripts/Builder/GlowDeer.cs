@@ -4,28 +4,18 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// A deer made of light: the reward once all three islands are alive.
-    /// It fades in on the last island and then lives between the three: on each island it grazes the grass, drinks at
-    /// the lake, lifts its head to look at you, then trots to the edge and LEAPS across the gap to a neighbouring island.
-    /// Ears flick and the tail swishes; a few gold motes drift off it so it catches the eye. If any island is ruined it
-    /// fades away and comes back once all of them live again.
-    ///
-    /// Built from simple shapes at runtime and drawn with the glowing GhostHand shader (same as the hands of light),
-    /// with a strong inner fill so it reads as a creature of light. No model, no animation clip. Added to the scene
-    /// automatically. Island-local positions are in metres (the islands are ~0.7 m tabletop models).
-    /// </summary>
+    // deer of light, appears when all islands are alive
     public class GlowDeer : MonoBehaviour
     {
-        [Tooltip("Island it appears on first. Empty = Island_3 (the one finished last).")]
+        [Tooltip("First island (empty = last one).")]
         public Island startIsland;
-        [Tooltip("GhostHand material. Empty = borrowed from the hands of light.")]
+        [Tooltip("Empty = use the hands' material.")]
         public Material glowMaterial;
         public Color colour = new(1.6f, 1.35f, 0.85f, 1f);
         [Range(0f, 1f)] public float innerFill = 0.6f;
-        [Tooltip("Gold motes drifting off the deer (borrows the fireflies' material).")]
+        [Tooltip("Gold motes around the deer.")]
         public bool motes = true;
-        [Tooltip("Wait for all islands alive (true) or only the start island (false).")]
+        [Tooltip("Wait for all islands alive.")]
         public bool waitForAllIslands = true;
         [Tooltip("Height of the back is ~4.5 cm x size.")]
         public float size = 2.4f;
@@ -33,20 +23,20 @@ namespace Stardust
         public float leapHeight = 0.14f;
         public float leapTime = 1.0f;
 
-        [Header("Island layout (island-local metres)")]
+        [Header("Island layout")]
         public Vector3 lakeCentre = new(0.12f, 0f, 0.1f);
         public float lakeRadius = 0.12f;
         public float islandRadius = 0.27f;
         public float groundY = 0.004f;
 
-        // body plan (deer local space, metres at size 1; +z = forward, +y = up)
+        // body plan (metres, +z forward)
         const float HipY = 0.036f, LegSeg = 0.019f, NeckLen = 0.038f, HeadLen = 0.022f;
 
         GameFlowManager _flow;
         Island[] _islands;
         Island _on;
         Transform _root, _body, _neck, _head, _earL, _earR, _tail;
-        float _k = 1f;   // island scale: the deer, its steps and leaps grow with the islands
+        float _k = 1f;   // island scale
         readonly List<(Transform hip, Transform knee, float phase, bool front)> _legs = new();
         Material _mat;
         ParticleSystem _motes;
@@ -96,7 +86,7 @@ namespace Stardust
             return m;
         }
 
-        // ------------------------------------------------------------------ body
+        // body
 
         Transform Pivot(string name, Transform parent, Vector3 pos)
         {
@@ -127,12 +117,11 @@ namespace Stardust
             _root.localScale = Vector3.one * size;
             _body = Pivot("Body", _root, Vector3.zero);
 
-            // torso, chest, rump
             Shape(PrimitiveType.Sphere, _body, new Vector3(0f, 0.043f, 0f), new Vector3(0.021f, 0.022f, 0.052f));
             Shape(PrimitiveType.Sphere, _body, new Vector3(0f, 0.046f, 0.016f), new Vector3(0.019f, 0.022f, 0.022f));
             Shape(PrimitiveType.Sphere, _body, new Vector3(0f, 0.045f, -0.018f), new Vector3(0.019f, 0.02f, 0.02f));
 
-            // legs: hip pivot -> upper leg -> knee pivot -> lower leg (+ a tiny hoof)
+            // legs
             void Leg(string n, float x, float z, float phase, bool front)
             {
                 var hip = Pivot(n, _body, new Vector3(x, HipY, z));
@@ -147,7 +136,7 @@ namespace Stardust
             Leg("LegBL", -0.0065f, -0.019f, Mathf.PI, false);
             Leg("LegBR", 0.0065f, -0.019f, 0f, false);
 
-            // neck (pivot at the chest, grows along +y, tilted forward) and head (pivot at the neck tip, points along +z)
+            // neck and head
             _neck = Pivot("Neck", _body, new Vector3(0f, 0.05f, 0.022f));
             Shape(PrimitiveType.Capsule, _neck, new Vector3(0f, NeckLen * 0.5f, 0f), new Vector3(0.011f, NeckLen * 0.55f, 0.011f));
             _head = Pivot("Head", _neck, new Vector3(0f, NeckLen, 0f));
@@ -157,7 +146,7 @@ namespace Stardust
             _earR = Pivot("EarR", _head, new Vector3(0.006f, 0.005f, 0.002f));
             Shape(PrimitiveType.Sphere, _earL, new Vector3(-0.004f, 0.003f, 0f), new Vector3(0.009f, 0.004f, 0.005f), new Vector3(0f, 0f, 25f));
             Shape(PrimitiveType.Sphere, _earR, new Vector3(0.004f, 0.003f, 0f), new Vector3(0.009f, 0.004f, 0.005f), new Vector3(0f, 0f, -25f));
-            // antlers: a main beam and two tines per side
+            // antlers
             foreach (float s in new[] { -1f, 1f })
             {
                 var beam = Pivot("Antler", _head, new Vector3(0.004f * s, 0.006f, 0.004f));
@@ -173,7 +162,6 @@ namespace Stardust
             _root.gameObject.SetActive(false);
         }
 
-        // a few gold motes drifting off the deer (world space, so they trail behind when it moves or leaps)
         void BuildMotes()
         {
             Material mat = null;
@@ -210,7 +198,7 @@ namespace Stardust
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
-        // ------------------------------------------------------------------ places
+        // places
 
         bool AllAlive()
         {
@@ -231,7 +219,6 @@ namespace Stardust
 
         Vector3 GrassSpot(Island i)
         {
-            // somewhere on the lawn: on the island, off the lake and off the stream
             for (int n = 0; n < 30; n++)
             {
                 var p = Random.insideUnitCircle * (islandRadius - 0.04f);
@@ -244,7 +231,6 @@ namespace Stardust
 
         Island NextIsland()
         {
-            // a neighbour: the closest other island (when two are about as close, either)
             Island best = null, second = null;
             float bd = float.MaxValue, sd = float.MaxValue;
             foreach (var i in _islands)
@@ -258,7 +244,7 @@ namespace Stardust
             return best;
         }
 
-        // ------------------------------------------------------------------ behaviour
+        // behaviour
 
         IEnumerator Life()
         {
@@ -267,7 +253,6 @@ namespace Stardust
                 while (!AllAlive()) yield return new WaitForSeconds(0.5f);
                 yield return new WaitForSeconds(1.5f);
 
-                // appear on the start island, at the lawn
                 _on = startIsland;
                 _root.position = GrassSpot(_on);
                 _root.rotation = Quaternion.LookRotation(Flat(_on.transform.position - _root.position + Vector3.forward * 1e-3f));
@@ -278,7 +263,7 @@ namespace Stardust
 
                 while (AllAlive())
                 {
-                    // a visit: graze once or twice, drink, look at you
+                    // graze, drink, look
                     int grazes = Random.Range(1, 3);
                     for (int g = 0; g < grazes && AllAlive(); g++)
                     {
@@ -294,7 +279,6 @@ namespace Stardust
                     _lookYaw = 0f;
                     _headPitch = 15f;
 
-                    // then on to a neighbouring island
                     var next = NextIsland();
                     if (!next || !AllAlive()) continue;
                     Vector3 across = Flat(next.transform.position - _on.transform.position).normalized;
@@ -306,7 +290,6 @@ namespace Stardust
                     _on = next;
                 }
 
-                // an island was ruined: fade away, try again once all live again
                 yield return Fade(1f, 0f, 1.5f);
                 if (_motes) _motes.Stop(true, ParticleSystemStopBehavior.StopEmitting);
                 _root.gameObject.SetActive(false);
@@ -323,7 +306,6 @@ namespace Stardust
             {
                 Vector3 to = target - _root.position;
                 Face(to, Time.deltaTime * 5f);
-                // walk where it is facing (so it turns along a curve instead of sliding sideways)
                 float speed = walkSpeed * Mathf.Clamp01(Vector3.Dot(_root.forward, Flat(to).normalized) + 0.3f);
                 var p = _root.position + _root.forward * speed * Time.deltaTime;
                 p.y = Mathf.Lerp(p.y, target.y, Time.deltaTime * 6f);
@@ -348,7 +330,6 @@ namespace Stardust
 
         IEnumerator Leap(Vector3 from, Vector3 to)
         {
-            // crouch, spring in an arc with the legs tucked, land with a little dip
             yield return Pose(25f, 5f, 0.25f);
             float dist = Flat(to - from).magnitude;
             float time = leapTime * Mathf.Lerp(0.8f, 1.3f, Mathf.InverseLerp(0.1f, 0.6f, dist));
@@ -359,7 +340,6 @@ namespace Stardust
                 float k = t / time;
                 var p = Vector3.Lerp(from, to, k) + Vector3.up * (4f * h * k * (1f - k));
                 _root.position = p;
-                // body follows the arc: nose up on the way up, down on the way down
                 float pitch = Mathf.Lerp(-30f, 30f, k);
                 _root.rotation = level * Quaternion.Euler(pitch, 0f, 0f);
                 _leap = Mathf.Sin(k * Mathf.PI);
@@ -378,7 +358,6 @@ namespace Stardust
             while (AllAlive() && Time.time < end)
             {
                 _chew = Mathf.Sin(Time.time * 9f);                    // nibbling
-                // sometimes take a step to the next tuft
                 if (Random.value < Time.deltaTime * 0.25f) yield return Nudge();
                 yield return null;
             }
@@ -448,7 +427,6 @@ namespace Stardust
             if (!_root || !_root.gameObject.activeSelf) return;
             float t = Time.time;
 
-            // legs: trot while walking (diagonal pairs together); tucked in a leap (front forward, hind back)
             foreach (var (hip, knee, phase, front) in _legs)
             {
                 float s = Mathf.Sin(_gaitPhase + phase);
@@ -461,11 +439,9 @@ namespace Stardust
             }
             _body.localPosition = new Vector3(0f, _walkBlend * 0.0015f * Mathf.Abs(Mathf.Sin(_gaitPhase)) + 0.0004f * Mathf.Sin(t * 1.3f), 0f);
 
-            // neck + head (rotations about the same x axis add up; head pitch is relative to the body)
             _neck.localRotation = Quaternion.Euler(_neckPitch + 3f * _chew, _lookYaw * 0.6f, 0f);
             _head.localRotation = Quaternion.Euler(_headPitch - _neckPitch + 4f * _chew, _lookYaw * 0.4f, 0f);
 
-            // little life: ear flicks, tail swish
             float flick = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(t * 0.9f)), 30f) * 35f;
             _earL.localRotation = Quaternion.Euler(0f, 0f, flick);
             _earR.localRotation = Quaternion.Euler(0f, 0f, -Mathf.Pow(Mathf.Max(0f, Mathf.Sin(t * 0.7f + 2f)), 30f) * 35f);

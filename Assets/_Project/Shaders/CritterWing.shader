@@ -1,8 +1,5 @@
-// Little procedural creatures for the islands (no textures): butterfly wings, dragonfly wings and bodies.
-// Draw on a unit quad with uv 0..1; u = 0 at the body (wing root), u = 1 at the wing tip; v runs along the body.
-// _Shape: 0 = butterfly wing (round, two lobes, coloured with dark edge and a spot), 1 = dragonfly wing (long, clear,
-// faint veins), 2 = body (thin rounded stick). Alpha blended, double sided, unlit with a gentle self glow so they read
-// in the dark space scene. URP, Quest single-pass stereo ready.
+// Procedural butterfly / dragonfly wings and bodies on a unit quad (_Shape: 0 butterfly, 1 dragonfly, 2 body).
+// u = 0 at the wing root, 1 at the tip. Alpha blended, double sided, URP.
 Shader "Stardust/CritterWing"
 {
     Properties

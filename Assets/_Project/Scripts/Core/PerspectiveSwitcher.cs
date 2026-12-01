@@ -4,71 +4,54 @@ using UnityEngine.Events;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Switches the single XR rig between the two Virtual Subjectivenesses:
-    ///  - Destroyer (VS1): rig scaled up (asteroids feel fist-sized), blue hands, x-ray layer visible
-    ///  - Builder   (VS2): normal scale, golden hands, no x-ray, among the islands
-    ///
-    /// One world, two VSs: both roles see the same world, only at a different size (the giant looks down at tiny
-    /// islands, the Builder looks up at huge asteroids). The one switch is a clear TRANSITION (cardTransition, the
-    /// default): fade to black, a title card ("VS2 · THE BUILDER"), you arrive as the Builder, fade back in. The game
-    /// also opens on a VS1 title card. Untick cardTransition for the old grow / shrink in place (growTransition).
-    /// hideOtherWorld (off) would hide the other role's world (islands while Destroyer, asteroids while Builder)
-    /// until the reveal.
-    /// </summary>
+    // switches between Destroyer (x20) and Builder (x1)
     public class PerspectiveSwitcher : MonoBehaviour
     {
         public Transform xrOrigin;            // the OVRCameraRig root
         public Camera xrCamera;
 
-        [Header("Anchors (where the user appears)")]
+        [Header("Anchors")]
         public Transform builderAnchor;
         public Transform destroyerAnchor;
 
         [Header("Scale")]
         public float destroyerScale = 20f;
 
-        [Header("Hands and abilities (enable per role)")]
-        public GameObject[] builderOnly;      // golden hands, FragmentAttractor, builder locomotion
-        public GameObject[] destroyerOnly;    // blue hands with "DestroyerHand" colliders, push-off locomotion
-
-        [Header("X-ray")]
-        [Tooltip("Layer holding the glowing veins inside asteroids; only the Destroyer sees it.")]
-        public string xrayLayerName = "XRay";
+        [Header("Per role")]
+        public GameObject[] builderOnly;
+        public GameObject[] destroyerOnly;
 
         [Header("Fade")]
-        public CanvasGroup fadeOverlay;       // a black full-screen canvas in front of the camera
+        public CanvasGroup fadeOverlay;
         public float fadeTime = 0.6f;
 
-        [Header("Size change you can see")]
+        [Header("Grow / shrink")]
         public bool growTransition = true;
-        [Tooltip("Seconds to grow from 1x to the Destroyer scale (and to shrink back).")]
+        [Tooltip("Seconds to grow / shrink.")]
         public float growTime = 3f;
 
-        [Header("One transition VS1 -> VS2")]
-        [Tooltip("The switch is a fade to black with a title card (instead of growing / shrinking in place).")]
+        [Header("Transition")]
+        [Tooltip("Fade with a title card (off: grow / shrink).")]
         public bool cardTransition = true;
-        [Tooltip("Each VS only sees its own world until the reveal. Off: one world, seen from two sizes.")]
+        [Tooltip("Hide the other role's world until the reveal.")]
         public bool hideOtherWorld = false;
-        [Tooltip("Root object of the Destroyer's world (hidden while you are the Builder).")]
+        [Tooltip("Destroyer world root.")]
         public string destroyerWorldName = "Asteroids";
-        [Tooltip("Root object of the Builder's world (hidden while you are the Destroyer).")]
+        [Tooltip("Builder world root.")]
         public string builderWorldName = "Islands";
         [Tooltip("Seconds the black title card stays up between the two VSs.")]
         public float cardTime = 2.5f;
         [Tooltip("Also open the game on a black VS1 title card.")]
         public bool introCard = true;
 
-        [Tooltip("The role the game starts in (the flow starts as the Destroyer).")]
+        [Tooltip("Starting role.")]
         public Role startRole = Role.Destroyer;
 
         public UnityEvent<Role> onSwitched;
-        /// <summary>Raised at the very start of a switch, while the role you are leaving is still fully shown.</summary>
         public event System.Action<Role> BeforeSwitch;
         public Role Current { get; private set; } = Role.Builder;
         public bool IsSwitching { get; private set; }
 
-        /// <summary>Move where the Destroyer appears (e.g. next to the islands). Takes effect on the next switch.</summary>
         public void SetDestroyerAnchor(Transform anchor) => destroyerAnchor = anchor;
 
         readonly HiddenWorld _destroyerWorld = new(), _builderWorld = new();
@@ -91,7 +74,7 @@ namespace Stardust
         void LateUpdate()
         {
             if (!hideOtherWorld) return;
-            // the glowing deer lives on the islands but is created at runtime at the scene root
+            // the deer is created at runtime
             if (!_builderWorld.HasDeer && Time.frameCount % 30 == 0)
             {
                 var deer = FindAnyObjectByType<GlowDeer>();
@@ -107,7 +90,6 @@ namespace Stardust
             _builderWorld.SetHidden(role != Role.Builder);
         }
 
-        /// <summary>The reveal: both worlds at once, so the Builder can look up at the asteroids again.</summary>
         public void ShowBothWorlds()
         {
             if (!hideOtherWorld) return;
@@ -147,7 +129,7 @@ namespace Stardust
             if (cardTransition || !growTransition || !xrOrigin)
             {
                 yield return Fade(0f, 1f);
-                Apply(next);                        // move + resize while the screen is black
+                Apply(next);                        // while black
                 if (hideOtherWorld) ShowWorldOf(next);
                 if (cardTransition)
                 {
@@ -159,7 +141,6 @@ namespace Stardust
             }
             else
             {
-                // become the other role first (hands, x-ray), then grow / shrink on the spot
                 ApplyRole(next);
                 bool destroyer = next == Role.Destroyer;
                 yield return ScaleMove(destroyer ? destroyerScale : 1f, destroyer ? destroyerAnchor : builderAnchor);
@@ -170,7 +151,6 @@ namespace Stardust
 
         void Place(Transform anchor) => xrOrigin.SetPositionAndRotation(anchor.position, anchor.rotation);
 
-        /// <summary>Scales the rig around its own origin (your feet) while gliding it to the anchor, if you moved.</summary>
         System.Collections.IEnumerator ScaleMove(float target, Transform anchor)
         {
             float from = Mathf.Max(0.001f, xrOrigin.localScale.x);
@@ -197,7 +177,6 @@ namespace Stardust
             ApplyRole(role);
         }
 
-        /// <summary>Hands, abilities and x-ray for a role (no movement or scale).</summary>
         void ApplyRole(Role role)
         {
             Current = role;
@@ -205,16 +184,9 @@ namespace Stardust
 
             if (builderOnly != null) foreach (var g in builderOnly) if (g) g.SetActive(!destroyer);
             if (destroyerOnly != null) foreach (var g in destroyerOnly) if (g) g.SetActive(destroyer);
-
-            int xray = LayerMask.NameToLayer(xrayLayerName);
-            if (xray >= 0 && xrCamera)
-            {
-                if (destroyer) xrCamera.cullingMask |= 1 << xray;
-                else xrCamera.cullingMask &= ~(1 << xray);
-            }
         }
 
-        // ------------------------------------------------------------------ title card
+        // title card
 
         void ShowCard(Role role)
         {
@@ -232,7 +204,6 @@ namespace Stardust
 
         void HideCard() { if (_card) _card.gameObject.SetActive(false); }
 
-        /// <summary>Centred 3D text 1.5 m in front of the eyes, drawn over the black fade.</summary>
         TextMesh MakeCard()
         {
             var go = new GameObject("TransitionCard");
@@ -251,7 +222,7 @@ namespace Stardust
             mat.SetInt("unity_GUIZTestMode", (int)UnityEngine.Rendering.CompareFunction.Always);
             mat.renderQueue = 4500;   // after the fade overlay
             mr.material = mat;
-            // one line = 4 cm at 1.5 m, whatever the font size
+            // line height 4 cm
             t.text = "Hg";
             t.characterSize = 1f;
             float h = mr.localBounds.size.y;
@@ -259,12 +230,9 @@ namespace Stardust
             return t;
         }
 
-        // ------------------------------------------------------------------ hiding a world
+        // hiding a world
 
-        /// <summary>
-        /// Hides a world by switching off its renderers and lights (never the objects themselves, so every script,
-        /// collider and event keeps running). Re-checked every frame, so things that appear later are hidden too.
-        /// </summary>
+        // turns off renderers and lights only
         class HiddenWorld
         {
             readonly List<Transform> _roots = new();

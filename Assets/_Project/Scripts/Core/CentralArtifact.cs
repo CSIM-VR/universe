@@ -2,10 +2,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// The crystal gyroscope in the middle of the world. Touching it with either hand asks the flow to switch VS.
-    /// It glows when switching is allowed. Needs a trigger collider; hands need the tag "PlayerHand" or "DestroyerHand".
-    /// </summary>
+    // gold cube: touch to switch role
     public class CentralArtifact : MonoBehaviour
     {
         public GameFlowManager flow;
@@ -15,7 +12,7 @@ namespace Stardust
         public float cooldown = 2f;
         public float spinSpeed = 40f;
 
-        float _last = float.NegativeInfinity;   // no cooldown at the start of the game
+        float _last = float.NegativeInfinity;
         static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
         void Update()

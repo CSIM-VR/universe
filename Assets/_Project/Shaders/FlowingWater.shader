@@ -1,7 +1,5 @@
-// A stream running out of the island's lake and spilling over the edge as a waterfall into space.
-// Mesh made by PrototypeArtSwap: uv.x = across (0..1), uv.y = metres along the flow, uv2.x = 0..1 along the
-// whole path (for _Fill, how far the water has run), vertex colour r = waterfall amount, a = opacity.
-// Transparent, URP, single-pass stereo ready (Quest).
+// Stream and waterfall from the lake. uv.x = across, uv.y = metres along, uv2.x = 0..1 along the path (_Fill),
+// vertex colour r = waterfall, a = opacity. Transparent, URP.
 Shader "Stardust/FlowingWater"
 {
     Properties

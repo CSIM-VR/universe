@@ -3,22 +3,10 @@ using UnityEngine.Events;
 
 namespace Stardust
 {
-    /// <summary>
-    /// A dead asteroid with three layers: shell (rock) -> inside (ice) -> core (crystal).
-    /// Each strong hit opens one layer and releases fragments of that layer's material.
-    ///
-    /// "Careful" mode (optional, not used by the current flow):
-    ///  - by default (requireGentle off) any touch frees the crystal, which drifts gently to the islands. Simple.
-    ///  - with requireGentle on: a punch faster than maxSafeSpeed shatters it violently (fragments fly fast and ruin
-    ///    islands); gentle taps (between minTapSpeed and maxSafeSpeed) open it slowly, after tapsNeeded taps the crystal
-    ///    drifts out safely.
-    ///
-    /// Setup: a trigger collider; destroyer hands need a collider + HandVelocityTracker and the tag "DestroyerHand".
-    /// Assign one visual GameObject per layer (e.g. pre-fractured meshes).
-    /// </summary>
+    // 3 layers: rock -> ice -> crystal, one per hit
     public class Asteroid : MonoBehaviour
     {
-        [Header("Visuals for each state (enable one at a time)")]
+        [Header("Visuals per layer")]
         public GameObject shellVisual;
         public GameObject insideVisual;
         public GameObject coreVisual;
@@ -30,9 +18,9 @@ namespace Stardust
         public MaterialFragment crystalPrefab;
         public int fragmentsPerLayer = 3;
         public Transform islandsDriftTarget;
-        [Tooltip("Send the freed materials to float above this asteroid's own island (the one the reveal thread links it to) instead of the shared drift target.")]
+        [Tooltip("Float the freed materials above this asteroid's island.")]
         public bool floatAboveIsland = true;
-        [Tooltip("Fragments spawn inside this radius around the centre (world units).")]
+        [Tooltip("Spawn radius.")]
         public float spawnSpread = 0.6f;
 
         [Header("Punch")]
@@ -40,25 +28,24 @@ namespace Stardust
         public float fragmentSpeedPerHandSpeed = 1.2f;
         public float hitCooldown = 0.4f;
 
-        [Header("Careful mode (last asteroid)")]
+        [Header("Careful mode")]
         public bool carefulMode;
-        [Tooltip("Off: one touch frees the crystal gently. On: gentle taps needed, a hard punch ruins the islands.")]
+        [Tooltip("Gentle taps needed; a hard punch ruins the islands.")]
         public bool requireGentle;
         public float minTapSpeed = 0.3f;
         public float maxSafeSpeed = 2.0f;
         public int tapsNeeded = 3;
-        [Tooltip("A violent break throws the fragments at these (the islands).")]
+        [Tooltip("Targets of a violent break.")]
         public Transform[] violentTargets;
         public float violentFragmentSpeed = 12f;
 
         public UnityEvent onOpened;          // all layers released
-        public UnityEvent<int> onLayerOpened = new();   // a strong hit opened layer 0 (shell) / 1 (inside) / 2 (core)
+        public UnityEvent<int> onLayerOpened = new();   // layer 0 / 1 / 2
         public UnityEvent onViolentBreak;    // careful mode failed
-        public UnityEvent<int> onTap;        // careful mode: number of gentle taps so far
+        public UnityEvent<int> onTap;
 
         public int LayerIndex => _layer;
         public int Taps => _taps;
-        /// <summary>Careful mode: the crystal came out safely (not a violent break).</summary>
         public bool OpenedGently { get; private set; }
 
         int _layer;        // 0 shell, 1 inside, 2 core, 3 broken
@@ -73,7 +60,7 @@ namespace Stardust
             if (floatAboveIsland) _island = MatchingIsland();
         }
 
-        /// <summary>Asteroid i belongs to island i (the same pairs the reveal threads link); else by name order.</summary>
+        // asteroid i -> island i
         Island MatchingIsland()
         {
             var threads = FindAnyObjectByType<RevealThreads>();
@@ -107,7 +94,6 @@ namespace Stardust
             ReceiveHit(hand.Speed, hand.Velocity, left ? Hand.Left : Hand.Right);
         }
 
-        /// <summary>A hit with a physical hand speed (m/s). Also used by the button assist (trigger = punch, grip = tap).</summary>
         public bool ReceiveHit(float speed, Vector3 direction, Hand hand)
         {
             if (Time.time - _lastHit < hitCooldown || _layer >= 3) return false;
@@ -117,7 +103,6 @@ namespace Stardust
             else if (speed >= minBreakSpeed) OpenNextLayer(speed, direction);
             else return false;
 
-            // a little kick in the controller that touched it
             XRHandInput.Haptic(hand, speed > maxSafeSpeed && (!carefulMode || requireGentle) ? 1f : 0.5f, 0.12f);
             return true;
         }
@@ -126,7 +111,6 @@ namespace Stardust
         {
             if (!requireGentle)
             {
-                // simple version: any touch, however hard, frees the crystal and it floats down to the islands
                 if (speed < minTapSpeed) return;
                 _taps++;
                 onTap?.Invoke(_taps);
@@ -140,7 +124,7 @@ namespace Stardust
             }
             if (speed > maxSafeSpeed)
             {
-                // too much force: everything flies out fast, straight into the islands
+                // too hard
                 for (int l = _layer; l < 3; l++) Release(LayerMaterial(l), violentFragmentSpeed, dir, true);
                 _layer = 3;
                 ShowLayer(3);
@@ -155,7 +139,7 @@ namespace Stardust
             StartCoroutine(Wobble());
             if (_taps >= tapsNeeded)
             {
-                // gentle: only the crystal comes out, slowly
+                // gentle
                 Release(MaterialType.Crystal, 0.3f, dir);
                 _layer = 3;
                 ShowLayer(3);

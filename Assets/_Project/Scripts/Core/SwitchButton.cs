@@ -2,10 +2,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Pressing any face button (A / B on the right controller, X / Y on the left) does the same as touching the
-    /// central artifact. In the Meta XR Simulator the A button is the "B" key.
-    /// </summary>
+    // A/B/X/Y = touch the cube
     public class SwitchButton : MonoBehaviour
     {
         public GameFlowManager flow;

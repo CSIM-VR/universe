@@ -1,7 +1,5 @@
-// Soft glowing thread for the step-6 reveal (LineRenderer, Texture Mode = Stretch).
-// Bright thin core + wide soft halo across the width, glowing beads that flow from the island (uv.x = 0)
-// towards the asteroid (uv.x = 1), faded at both ends. Colour comes from the LineRenderer gradient * _Color.
-// Additive, no depth write, single-pass stereo ready (Quest).
+// Glowing thread for the reveal (LineRenderer, Texture Mode = Stretch), beads flow from island to asteroid.
+// Additive, URP.
 Shader "Stardust/LightThread"
 {
     Properties

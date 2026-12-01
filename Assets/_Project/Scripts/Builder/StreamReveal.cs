@@ -2,10 +2,6 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// The stream + waterfall only runs once the island's lake is full: watches the lake's scale
-    /// (ProgressScaler) and lets the water run along the stream bed (FlowingWater _Fill), or dry up again.
-    /// </summary>
     public class StreamReveal : MonoBehaviour
     {
         public Transform water;

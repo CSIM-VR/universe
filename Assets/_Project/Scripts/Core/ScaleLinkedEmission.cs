@@ -2,10 +2,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Emits less as the parent shrinks (the ice melting into the lake): full rate at its original size,
-    /// nothing at <see cref="goneAt"/> of it. Used by the snowflake sparkles around ice fragments.
-    /// </summary>
+    // fewer sparkles as the ice melts
     [RequireComponent(typeof(ParticleSystem))]
     public class ScaleLinkedEmission : MonoBehaviour
     {

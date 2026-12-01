@@ -3,22 +3,14 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Small moving life on one island:
-    ///  - the fish (children named Fish_0..n) swim around the lake, wiggling, at their own speed
-    ///  - butterflies flutter over the island once the plants have grown (needs wingMaterial)
-    ///  - dragonflies hover and dart over the lake once the water life is there (needs wingMaterial)
-    /// Creatures only show while their stage of life is visible, so a ruined island loses them and gets them back.
-    /// Added to every island at runtime if missing (the fish work without any setup); Apply Imported Art adds it
-    /// with the wing material for the flying ones.
-    /// </summary>
+    // fish, butterflies, dragonflies
     public class Critters : MonoBehaviour
     {
-        [Tooltip("Stardust/CritterWing material. Empty = no butterflies / dragonflies.")]
+        [Tooltip("Empty = no flyers.")]
         public Material wingMaterial;
         public int butterflies = 3;
         public int dragonflies = 2;
-        [Tooltip("Swim the other way round (if the fish look like they swim backwards).")]
+        [Tooltip("Flip if fish swim backwards.")]
         public bool fishReverse;
         public float fishSpeed = 0.9f;
 
@@ -34,12 +26,12 @@ namespace Stardust
                 if (!island.GetComponent<Critters>()) island.gameObject.AddComponent<Critters>();
         }
 
-        // ------------------------------------------------------------------ fish
+        // fish
         class Fish { public Transform t; public Quaternion rot0; public float a0, a, r, y, speed, phase; }
         readonly List<Fish> _fish = new();
-        Vector3 _lake;            // lake centre in the fish's parent space
+        Vector3 _lake;
 
-        // ------------------------------------------------------------------ flyers
+        // flyers
         class Flyer
         {
             public Transform root, wingL, wingR, wingL2, wingR2;
@@ -55,11 +47,11 @@ namespace Stardust
 
         void Start()
         {
-            // fish: everything named Fish_* under this island, circling the centre of their group (the lake)
+            // fish = children named Fish_*
             foreach (var t in GetComponentsInChildren<Transform>(true))
             {
                 if (t.name.StartsWith("Fish_")) _fish.Add(new Fish { t = t });
-                else if (t.name == "Frog") Destroy(t.gameObject);   // the frog was taken out (scenes built before that)
+                else if (t.name == "Frog") Destroy(t.gameObject);
             }
             if (_fish.Count > 0)
             {
@@ -79,7 +71,6 @@ namespace Stardust
             }
             else _lake = new Vector3(0.12f, 0f, 0.1f);
 
-            // flyers appear with their stage of life
             var life = GetComponent<LifeGrowth>();
             if (!life) life = GetComponentInChildren<LifeGrowth>(true);
             if (life && life.stages != null)
@@ -88,7 +79,6 @@ namespace Stardust
                     if (s.name == "Plants") _plants = s.growObjects;
                     else if (s.name == "WaterLife") _waterLife = s.growObjects;
                 }
-            // lake height in island-local units (the island may be scaled)
             _surfaceY = _fish.Count > 0 ? (_fish[0].t.parent.TransformPoint(_lake).y - transform.position.y) / Mathf.Max(1e-4f, transform.lossyScale.y) : 0f;
             if (wingMaterial) BuildFlyers();
         }
@@ -106,7 +96,6 @@ namespace Stardust
             foreach (var f in _fish)
             {
                 if (!f.t || !f.t.gameObject.activeInHierarchy) continue;
-                // speed drifts, the circle breathes in and out a little
                 float v = f.speed * (0.75f + 0.25f * Mathf.Sin(t * 0.7f + f.phase));
                 f.a += dir * v * dt;
                 float r = f.r * (1f + 0.18f * Mathf.Sin(t * 0.45f + f.phase * 1.7f));
@@ -117,12 +106,10 @@ namespace Stardust
             }
         }
 
-        // ------------------------------------------------------------------ butterflies + dragonflies
 
         static Mesh Quad()
         {
             if (_quad) return _quad;
-            // unit quad from the wing root (x = 0) to the tip (x = 1), centred along z
             _quad = new Mesh { name = "CritterQuad" };
             _quad.vertices = new[] { new Vector3(0f, 0f, -0.5f), new Vector3(1f, 0f, -0.5f), new Vector3(1f, 0f, 0.5f), new Vector3(0f, 0f, 0.5f) };
             _quad.uv = new[] { new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f) };
@@ -198,7 +185,6 @@ namespace Stardust
             }
         }
 
-        // a point in island space: over the whole island top (butterflies) or low over the lake (dragonflies)
         Vector3 RandomOver(bool island)
         {
             Vector3 lakeIsland = _fish.Count > 0 ? transform.InverseTransformPoint(_fish[0].t.parent.TransformPoint(_lake)) : new Vector3(0.12f, 0f, 0.1f);
@@ -230,7 +216,6 @@ namespace Stardust
                 Vector3 p = f.root.localPosition;
                 if (f.dragonfly)
                 {
-                    // hover, then dart quickly to a new spot over the lake
                     if (t >= f.nextMove)
                     {
                         f.target = RandomOver(island: false);
@@ -248,7 +233,6 @@ namespace Stardust
                 }
                 else
                 {
-                    // flutter toward a target with a wobbly path; now and then stop on a plant with slow wing beats
                     bool resting = t < f.rest;
                     if (!resting && (p - f.target).sqrMagnitude < 0.0004f)
                     {
@@ -269,7 +253,6 @@ namespace Stardust
                     f.wingL.localRotation = Quaternion.Euler(0f, 0f, -w);
                 }
                 f.root.localPosition = p;
-                // face where it is going (level), smoothly
                 var v = f.vel;
                 v.y = 0f;
                 if (v.sqrMagnitude > 1e-6f)

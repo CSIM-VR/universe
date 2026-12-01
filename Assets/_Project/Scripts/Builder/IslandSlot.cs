@@ -3,15 +3,7 @@ using UnityEngine.Events;
 
 namespace Stardust
 {
-    /// <summary>
-    /// A glowing spot on an island that accepts one material, in one of three ways:
-    ///  - Place     (Rock):    drop the rock inside the slot -> ground
-    ///  - Pour      (Ice):     hold the ice above the lake bed, tilted > pourAngle, for pourTime -> water
-    ///                         (or just let go of it inside the lake: it melts in over settleTime)
-    ///  - HoldStill (Crystal): keep the crystal in the slot, moving slower than stillSpeed, for holdTime -> lotus
-    ///                         (or let go of it inside the slot: it sinks in over settleTime)
-    /// Needs a trigger collider sized to the area where the action counts.
-    /// </summary>
+    // rock: drop in, ice: pour, crystal: hold still
     public class IslandSlot : MonoBehaviour
     {
         public enum Mode { Place, Pour, HoldStill }
@@ -19,7 +11,7 @@ namespace Stardust
         public MaterialType accepts = MaterialType.Rock;
         public Mode mode = Mode.Place;
 
-        [Header("Place (rock): fragments let go near the slot are pulled in (there is no gravity in space)")]
+        [Header("Place (rock)")]
         public float magnetRadius = 0.35f;   // metres (scaled with the island)
         public float magnetStrength = 1.5f;  // metres per second (scaled)
 
@@ -28,7 +20,7 @@ namespace Stardust
         public float pourTime = 3f;
         public ParticleSystem pourEffect;
 
-        [Header("Let go inside the slot (ice melts in, crystal sinks in) - slower than doing the gesture")]
+        [Header("Let go inside the slot")]
         public float settleTime = 4.5f;
 
         [Header("Hold still (crystal)")]
@@ -37,7 +29,7 @@ namespace Stardust
 
         [Header("Feedback")]
         public GameObject glowWhileEmpty;
-        public UnityEvent<float> onProgress;   // 0..1, e.g. drive a ring or the lake's water level
+        public UnityEvent<float> onProgress;   // 0..1
         public UnityEvent onFilled;
 
         public bool IsFilled { get; private set; }
@@ -48,7 +40,6 @@ namespace Stardust
 
         public float Progress => _progress;
 
-        // Place: a fragment released inside the slot (trigger event is enough)
         void OnTriggerStay(Collider other)
         {
             if (IsFilled || mode != Mode.Place) return;
@@ -56,7 +47,6 @@ namespace Stardust
             if (frag != null && frag.type == accepts && !frag.IsHeld && frag.WasGrabbed) Fill(frag);
         }
 
-        // A matching fragment the Builder let go of nearby drifts into the slot (there is no gravity in space)
         void PullReleased()
         {
             float scale = transform.lossyScale.x;
@@ -69,8 +59,7 @@ namespace Stardust
             }
         }
 
-        // Pour / HoldStill: actively look for a HELD fragment every physics step.
-        // (Doesn't rely on OnTriggerStay, and fragments drifting through the slot are ignored.)
+        // pour / hold still: check held fragments every step
         readonly Collider[] _hits = new Collider[64];
         int _dbgSteps, _dbgSeenHeld, _dbgHits;
         float _dbgMaxTilt;
@@ -96,7 +85,6 @@ namespace Stardust
                 else if (f.WasGrabbed && settling == null) settling = f;
             }
 
-            // let go inside the slot: the fragment is held in place and slowly melts / sinks in
             if (held == null && settling != null)
             {
                 settling.Attract(transform.TransformPoint(_box.center), magnetStrength * transform.lossyScale.x, 0.02f * transform.lossyScale.x);
@@ -108,7 +96,7 @@ namespace Stardust
             }
             if (_settling != null && _settling != settling)
             {
-                _settling.transform.localScale = _settleScale;   // it drifted / was pulled out: back to full size
+                _settling.transform.localScale = _settleScale;
                 _settling = null;
             }
 
@@ -128,7 +116,6 @@ namespace Stardust
                 return;
             }
 
-            // HoldStill: measure movement from position change (works whatever the grab's movement type is)
             if (held == null || held != _tracked)
             {
                 _tracked = held;
@@ -142,7 +129,6 @@ namespace Stardust
             else if (_progress > 0f) { _progress = 0f; onProgress?.Invoke(0f); }
         }
 
-        /// <summary>Why isn't it filling? (used by the smoke test when a step fails)</summary>
         public string DescribeState(MaterialFragment frag)
         {
             if (_box == null) _box = GetComponent<BoxCollider>();
@@ -169,7 +155,6 @@ namespace Stardust
             onFilled?.Invoke();
         }
 
-        /// <summary>Empty again (island ruined): glow back on, progress (lake level, ring) back to 0.</summary>
         public void ResetSlot()
         {
             IsFilled = false;

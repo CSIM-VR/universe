@@ -2,24 +2,18 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// A piece of rock, ice or crystal freed from an asteroid.
-    /// Floats in zero gravity, then drifts toward the islands so the Builder can find it.
-    /// Needs a Rigidbody (useGravity off) and a Collider.
-    /// Grabbed by FragmentGrabber, or by Meta's Grabbable (wire select/unselect to OnGrabbed/OnReleased).
-    /// </summary>
     [RequireComponent(typeof(Rigidbody))]
     public class MaterialFragment : MonoBehaviour
     {
         public MaterialType type;
 
-        [Header("Drift to the islands")]
+        [Header("Drift")]
         public float driftDelay = 2f;
         public float driftSpeed = 4f;
-        [Tooltip("Fragments spread out in a cloud of this radius around the drift target instead of piling up.")]
+        [Tooltip("Random spread around the drift target.")]
         public float driftSpread = 0.3f;
 
-        [Header("Damage (punch vs tap twist)")]
+        [Header("Damage")]
         [Tooltip("Above this speed the fragment damages an island it hits.")]
         public float damageSpeed = 6f;
 
@@ -32,11 +26,9 @@ namespace Stardust
         Transform _holder;
 
         public bool IsHeld { get; private set; }
-        /// <summary>True once the Builder has held it at least once (slots only accept placed fragments).</summary>
         public bool WasGrabbed { get; private set; }
         public float CurrentSpeed => _rb.linearVelocity.magnitude;
 
-        // For Meta Interaction SDK: Interactable Unity Event Wrapper > When Select -> OnGrabbed(), When Unselect -> OnReleased()
         public void OnGrabbed() { IsHeld = true; WasGrabbed = true; }
         public void OnReleased() { IsHeld = false; _launchTime = Time.time; }
 
@@ -44,18 +36,16 @@ namespace Stardust
         {
             _rb = GetComponent<Rigidbody>();
             _rb.useGravity = false;
-            // never sleep: a sleeping body stops sending OnTriggerStay, so "hold the crystal still" would never finish
+            // never sleep, or OnTriggerStay stops
             _rb.sleepThreshold = 0f;
         }
 
-        /// <summary>Where it drifts to and floats (with its offset), or null.</summary>
         public Transform DriftTarget => _driftTarget;
         public Vector3 DriftPoint => _driftTarget ? _driftTarget.position + _driftOffset : transform.position;
 
         public void Launch(Vector3 velocity, Transform driftTarget) =>
             Launch(velocity, driftTarget, Random.insideUnitSphere * driftSpread);
 
-        /// <summary>Launch, then float at exactly driftTarget + offset (world).</summary>
         public void Launch(Vector3 velocity, Transform driftTarget, Vector3 offset)
         {
             _rb.linearVelocity = velocity;
@@ -65,12 +55,10 @@ namespace Stardust
             _launchTime = Time.time;
         }
 
-        /// <summary>Held by FragmentGrabber: follows the hand exactly, aligned with it (tilt the hand to pour).</summary>
         public void Grab(Transform hand)
         {
             OnGrabbed();
-            // interpolation on a kinematic child would keep overwriting the transform with the body's old pose,
-            // so the fragment would lag behind (or stay behind) the hand
+            // no interpolation while held, or it lags behind the hand
             _interpolation = _rb.interpolation;
             _rb.interpolation = RigidbodyInterpolation.None;
             _rb.isKinematic = true;
@@ -105,7 +93,6 @@ namespace Stardust
             if (IsHeld) SnapToHolder();
         }
 
-        /// <summary>Called every physics step by FragmentAttractor while the Builder's trigger is held.</summary>
         public void Attract(Vector3 point, float strength, float stopDistance)
         {
             if (IsHeld || _rb.isKinematic) return;
@@ -122,7 +109,6 @@ namespace Stardust
             if (Time.time < _attractUntil) return;               // the Builder is pulling it
             if (Time.time - _launchTime < driftDelay) return;
 
-            // gently steer toward the islands, and slow down on arrival
             Vector3 toTarget = _driftTarget.position + _driftOffset - transform.position;
             Vector3 desired = toTarget.normalized * Mathf.Min(driftSpeed, toTarget.magnitude);
             _rb.linearVelocity = Vector3.Lerp(_rb.linearVelocity, desired, 0.03f);

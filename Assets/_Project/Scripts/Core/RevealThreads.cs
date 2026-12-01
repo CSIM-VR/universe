@@ -3,23 +3,16 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Step 3 (reveal): threads of light grow from each island to the asteroid it came from.
-    /// islands[i] is linked to asteroids[i]. Wire GameFlowManager.onReveal -> Play().
-    ///
-    /// Each thread is a soft glowing curve (rises from the island, arcs over to the asteroid) with beads of light
-    /// flowing along it, warm gold at the island turning violet at the asteroid. The thread itself is drawn like the
-    /// slot halos: no hard core, a soft breathing glow.
-    /// </summary>
+    // step 3: light threads from island i to asteroid i
     public class RevealThreads : MonoBehaviour
     {
         public Transform[] islands;
         public Transform[] asteroids;
-        [Tooltip("Stardust/LightThread material (falls back to anything that works on a LineRenderer).")]
+        [Tooltip("Stardust/LightThread material.")]
         public Material threadMaterial;
         public float width = 0.02f;
         public float growTime = 4f;
-        [Tooltip("How high the curve rises, as a fraction of the island-asteroid distance.")]
+        [Tooltip("Curve height (fraction of the distance).")]
         public float arc = 0.18f;
         public int segments = 40;
         public Gradient colour;
@@ -30,8 +23,8 @@ namespace Stardust
                  "so only the threads of light move.")]
         public bool freezeFragments = true;
 
-        [Header("Bring the asteroids into view (off: the world stays still)")]
-        [Tooltip("At the reveal each asteroid's remains glide to the sky above its island, where the player can see it.")]
+        [Header("Move asteroids at the reveal")]
+        [Tooltip("Move the asteroids above their islands at the reveal.")]
         public bool gatherAsteroids;
         [Tooltip("Distance from the player (metres, at Builder scale).")]
         public float gatherDistance = 22f;
@@ -76,14 +69,13 @@ namespace Stardust
                 lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 lr.receiveShadows = false;
                 lr.colorGradient = colour;
-                // thin at the island, wider far away so it still reads at the asteroids' distance
+                // wider far away so it stays visible
                 lr.widthCurve = new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(0.4f, 4f), new Keyframe(1f, 22f));
                 lr.widthMultiplier = width;
                 lines[i] = lr;
             }
 
             var pts = new Vector3[segments + 1];
-            // keep drawing while the asteroids are still drifting into place
             for (float t = 0f; ; t += Time.deltaTime)
             {
                 float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / growTime));
@@ -91,7 +83,7 @@ namespace Stardust
                 {
                     if (!islands[i] || !asteroids[i]) continue;
                     Vector3 a = islands[i].position, b = asteroids[i].position;
-                    // quadratic curve: rises out of the island, arcs over to the asteroid
+                    // arc from island to asteroid
                     Vector3 c = (a + b) * 0.5f + Vector3.up * (Vector3.Distance(a, b) * arc);
                     int count = Mathf.Max(2, Mathf.CeilToInt(segments * k) + 1);
                     for (int s = 0; s < count; s++)
@@ -107,7 +99,6 @@ namespace Stardust
             }
         }
 
-        /// <summary>Loose material fragments stop drifting and spinning: the world holds its breath for the threads.</summary>
         static void FreezeFragments()
         {
             foreach (var f in FindObjectsByType<MaterialFragment>(FindObjectsSortMode.None))
@@ -118,7 +109,6 @@ namespace Stardust
             }
         }
 
-        /// <summary>Each asteroid glides to a spot in the sky in the direction of its island, as seen by the player.</summary>
         IEnumerator Gather(int n)
         {
             var cam = Camera.main;

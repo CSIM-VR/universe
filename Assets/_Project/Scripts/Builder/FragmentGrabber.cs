@@ -2,11 +2,6 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Builder's grab: press grip near a fragment to hold it, release grip to let go (with the hand's velocity).
-    /// A light-weight alternative to the Interaction SDK Grabbable, so the core loop runs with no extra setup.
-    /// (You can still use Meta's Grabbable instead: wire its select/unselect to MaterialFragment.OnGrabbed/OnReleased.)
-    /// </summary>
     [RequireComponent(typeof(HandVelocityTracker))]
     public class FragmentGrabber : MonoBehaviour
     {

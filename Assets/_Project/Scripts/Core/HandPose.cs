@@ -3,11 +3,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Curls the fingers of the Meta hand model (OculusHand_L/R bones: b_l_index1 ... b_r_pinky3).
-    /// Builder: open hand, closes into a grab with GRIP. Destroyer: a loose fist that clenches with GRIP / TRIGGER.
-    /// Finger joints bend around their local Z axis; flip <see cref="curlSign"/> if they bend backwards.
-    /// </summary>
+    // finger curl from grip / trigger
     public class HandPose : MonoBehaviour
     {
         public Hand hand = Hand.Right;

@@ -3,14 +3,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Size cue: when you switch, a glowing "echo" of the self you leave stays behind, frozen in the pose you had.
-    ///  - Grow into the Destroyer and look down: your golden Builder echo (head, body, hands) stands tiny among the
-    ///    islands, about the size of your giant thumb.
-    ///  - Shrink back into the Builder and look up: the Destroyer's huge blue hands (hands only) still hang by the asteroids.
-    /// Each echo is only shown while you are the other role. Added at runtime next to the PerspectiveSwitcher;
-    /// uses the hands' own glow materials, so it needs no setup.
-    /// </summary>
+    // glowing copy of the role you just left
     public class RoleEcho : MonoBehaviour
     {
         public PerspectiveSwitcher switcher;
@@ -24,7 +17,6 @@ namespace Stardust
         internal static void AddToScene()
         {
             var sw = FindAnyObjectByType<PerspectiveSwitcher>();
-            // if each role only sees its own world, there is no echo of the other self either
             if (sw && !sw.hideOtherWorld && !FindAnyObjectByType<RoleEcho>()) sw.gameObject.AddComponent<RoleEcho>();   // finds the switcher itself
         }
 
@@ -87,14 +79,12 @@ namespace Stardust
                 }
             }
 
-            // a simple glowing body so the Builder echo reads as a person (the giant's would wrap around the Builder)
             var cam = switcher.xrCamera ? switcher.xrCamera.transform : null;
             if (cam && glow)
             {
                 float s = switcher.xrOrigin ? switcher.xrOrigin.lossyScale.x : 1f;
                 var headPos = cam.position;
                 var yaw = Quaternion.Euler(0f, cam.eulerAngles.y, 0f);
-                // Builder only: the giant's head would be a big blue ball hanging in the sky
                 if (role == Role.Builder && builderBody)
                 {
                     Body(root.transform, PrimitiveType.Sphere, headPos, yaw, Vector3.one * 0.2f * s, glow);
@@ -104,7 +94,7 @@ namespace Stardust
                          yaw, new Vector3(0.36f * s, h * 0.5f, 0.22f * s), glow);
                 }
             }
-            root.SetActive(false);   // Update shows it once the role has changed
+            root.SetActive(false);
         }
 
         void Body(Transform parent, PrimitiveType type, Vector3 pos, Quaternion rot, Vector3 scale, Material mat)
@@ -120,7 +110,6 @@ namespace Stardust
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
-        // own copies, a bit fainter than the live hands
         Material[] Dim(Material[] src)
         {
             var dst = new Material[src.Length];

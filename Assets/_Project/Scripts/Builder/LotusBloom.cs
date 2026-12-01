@@ -3,17 +3,13 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Opens the generated lotus when it appears (outer petals first), then lets it sway gently.
-    /// Petal rotation = yaw around the stem * lift above the horizontal (petal meshes point along +Z, cup facing +Y).
-    /// </summary>
     public class LotusBloom : MonoBehaviour
     {
         public Transform[] petals;
         public float[] yaw;
-        public float[] closedLift;   // degrees above horizontal when closed (almost upright)
+        public float[] closedLift;
         public float[] openLift;     // degrees above horizontal when open
-        public float[] delay;        // seconds before this petal starts opening
+        public float[] delay;
         public float openTime = 2.4f;
         public float sway = 2.5f;    // degrees of idle breathing once open
 

@@ -3,12 +3,7 @@ using UnityEngine.SceneManagement;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Hold the menu button (left controller, three lines) for <see cref="holdTime"/> seconds to restart the game from
-    /// step 1: reloads the scene. A light buzz when the hold starts, a strong one when it restarts. In the Editor
-    /// without a headset: hold Backspace. Lives outside the scenes (created at start), and after a reload adds the
-    /// helpers that are normally added once at start (critters, deer, role echo, controller fallback).
-    /// </summary>
+    // hold MENU / Backspace to restart
     public class RestartButton : MonoBehaviour
     {
         public float holdTime = 2f;
@@ -50,7 +45,6 @@ namespace Stardust
             Debug.Log("[Restart] Menu button held - restarting from step 1");
             var scene = SceneManager.GetActiveScene();
 #if UNITY_EDITOR
-            // in the Editor the open scene may not be in the build list
             UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(scene.path, new LoadSceneParameters(LoadSceneMode.Single));
 #else
             SceneManager.LoadScene(scene.buildIndex);

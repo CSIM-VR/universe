@@ -5,13 +5,7 @@ namespace Stardust
 {
     public enum Hand { Left, Right }
 
-    /// <summary>
-    /// One place to read the controller buttons the game uses (index trigger = attract, grip = grab, face buttons =
-    /// switch). On a headset every input is read two ways, OVRInput (Meta XR Core SDK) and Unity's XR input devices
-    /// (OpenXR controller profile), so a controller OVRInput does not report (seen with Quest 3 Touch Plus) still
-    /// works. When DesktopRigSimulator is active it returns the simulated values instead, so the whole loop can be
-    /// played in the Editor without a headset.
-    /// </summary>
+    // controller input: OVRInput + Unity XR, or the desktop simulator
     public static class XRHandInput
     {
         public static bool SimulationActive;
@@ -39,7 +33,6 @@ namespace Stardust
             return OVRInput.Get(OVRInput.Axis1D.PrimaryHandTrigger, Controller(hand)) > 0.5f || XR[(int)hand].grip;
         }
 
-        /// <summary>A / X button pressed this frame (always false in desktop simulation).</summary>
         public static bool PrimaryButtonDown(Hand hand)
         {
             if (SimulationActive) return false;
@@ -47,7 +40,6 @@ namespace Stardust
             return OVRInput.GetDown(OVRInput.Button.One, Controller(hand)) || XR[(int)hand].primaryDown;
         }
 
-        /// <summary>Any face button (A / B on the right, X / Y on the left) pressed this frame.</summary>
         public static bool FaceButtonDown(Hand hand)
         {
             if (SimulationActive) return false;
@@ -57,7 +49,6 @@ namespace Stardust
                    XR[(int)hand].faceDown;
         }
 
-        /// <summary>Menu button (left controller, the one with three lines) held down. False in desktop simulation.</summary>
         public static bool MenuHeld()
         {
             if (SimulationActive) return false;
@@ -89,14 +80,13 @@ namespace Stardust
             HapticStopper.StopAfter(hand, seconds);
         }
 
-        /// <summary>The Unity XR controller device for a hand (invalid if none).</summary>
         public static InputDevice Device(Hand hand) =>
             InputDevices.GetDeviceAtXRNode(hand == Hand.Left ? XRNode.LeftHand : XRNode.RightHand);
 
         static OVRInput.Controller Controller(Hand hand) =>
             hand == Hand.Left ? OVRInput.Controller.LTouch : OVRInput.Controller.RTouch;
 
-        // ---------- Unity XR input, polled once per frame with edge detection ----------
+        // Unity XR input
 
         struct XRState
         {
@@ -134,7 +124,6 @@ namespace Stardust
             }
         }
 
-        /// <summary>Tiny helper that turns the vibration off again.</summary>
         class HapticStopper : MonoBehaviour
         {
             static HapticStopper _instance;

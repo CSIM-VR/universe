@@ -2,17 +2,12 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Button alternative to punching (handy in the Meta XR Simulator, where a real fast punch is hard to fake,
-    /// and as an accessibility option on Quest). Put on each Destroyer hand:
-    ///   trigger near an asteroid = a strong punch,  grip near an asteroid = a gentle tap.
-    /// "Near" = within assistReach of the asteroid's surface (rig-scale metres).
-    /// </summary>
+    // trigger = punch, grip = tap
     public class DestroyerButtonAssist : MonoBehaviour
     {
         public Hand hand = Hand.Right;
         public float assistReach = 0.6f;
-        public float punchSpeed = 3f;   // counts as a hard punch (opens a layer / violent in careful mode)
+        public float punchSpeed = 3f;
         public float tapSpeed = 0.8f;   // counts as a gentle tap
 
         void Update()

@@ -3,16 +3,12 @@ using UnityEngine.UI;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Prototype HUD: a small text in front of the eyes telling the player the goal of the current step.
-    /// Replace with diegetic hints (glows, sounds) later.
-    /// </summary>
     public class FlowHints : MonoBehaviour
     {
         public GameFlowManager flow;
         public PerspectiveSwitcher switcher;
         public DesktopRigSimulator simulator;
-        [Tooltip("3D text used instead of the Canvas Text (Canvas text flickers in the headset). Set by Apply Imported Art.")]
+        [Tooltip("3D text (Canvas text flickers on Quest).")]
         public TextMesh mesh;
         [Tooltip("Height of one line of text in metres (TextMesh only).")]
         public float lineHeight = 0.02f;
@@ -28,8 +24,8 @@ namespace Stardust
             if (!mesh) return;
             if (_text) _text.enabled = false;
             _mr = mesh.GetComponent<MeshRenderer>();
-            if (_mr) _mr.material = new Material(_mr.sharedMaterial);   // own copy: the font atlas is set on it at runtime
-            // calibrate: make one line lineHeight metres tall whatever the font size
+            if (_mr) _mr.material = new Material(_mr.sharedMaterial);
+            // one line = lineHeight metres
             mesh.text = "Hg";
             mesh.characterSize = 1f;
             float h = _mr ? _mr.localBounds.size.y : 0f;
@@ -37,7 +33,6 @@ namespace Stardust
             if (h > 1e-5f && ls > 1e-7f) mesh.characterSize = lineHeight / (h * ls);
         }
 
-        // colours: role headers and the three materials (same as the hands and the slot rings)
         const string Gold = "#FFC94A", Blue = "#5AA0FF", Grey = "#8A8F99";
         const string RockC = "#FFC94A", IceC = "#6FD8FF", CrystalC = "#C08BFF";
         const string Big = "<size=34>";   // replaced by 1.5 x the font size
@@ -47,7 +42,6 @@ namespace Stardust
         static string C(string colour, string s) => $"<color={colour}>{s}</color>";
         static string Label(string s) => C(Grey, s.PadRight(6));
 
-        /// <summary>One dot per thing: filled in its colour when done, a grey ring when not.</summary>
         static string Dot(bool done, string colour) => done ? C(colour, "\u25CF") : C(Grey, "\u25CB");
 
         string Destroyer()
@@ -103,10 +97,9 @@ namespace Stardust
             };
             bool sizing = switcher != null && switcher.IsSwitching && switcher.xrOrigin;
             if (sizing && switcher.cardTransition)
-                body = "";   // the black transition card says it all
+                body = "";
             else if (sizing)
             {
-                // old in-place grow / shrink: show it, and tell the player where to look
                 int x = Mathf.RoundToInt(switcher.xrOrigin.localScale.x);
                 body = destroyerNow
                     ? $"{Big}<b>{C(Blue, $"GROWING  x{x}")}</b></size>\n\nYou rise up to the asteroids.\nLook down: the islands stay at your feet."
@@ -115,12 +108,12 @@ namespace Stardust
             else if (!flow.Revealed)
             {
                 if (flow.GoalDone)
-                    body += $"\n\n<b>{C(Gold, "\u25BA  NEXT   Press A / B to become the Builder")}</b>\n{Label("")}{C(Gold, "(or touch the gold gem)")}";
+                    body += $"\n\n<b>{C(Gold, "\u25BA  NEXT   Press A / B to become the Builder")}</b>\n{Label("")}{C(Gold, "(or touch the gold cube)")}";
                 string keys;
                 if (simulator != null && simulator.Active)
                     keys = destroyerNow
-                        ? "Right-drag look  \u00B7  Left click punch\nF gentle tap  \u00B7  Tab gem"
-                        : "Right-drag look  \u00B7  WASD/QE move\nSpace pull  \u00B7  Left click grab  \u00B7  R tilt (pour)\nWheel reach  \u00B7  Tab gem";
+                        ? "Right-drag look  \u00B7  Left click punch\nF gentle tap  \u00B7  Tab cube"
+                        : "Right-drag look  \u00B7  WASD/QE move\nSpace pull  \u00B7  Left click grab  \u00B7  R tilt (pour)\nWheel reach  \u00B7  Tab cube";
                 else
                     keys = destroyerNow
                         ? "TRIGGER punch  \u00B7  GRIP gentle tap\nA / B switch  \u00B7  hold MENU restart"
@@ -132,13 +125,13 @@ namespace Stardust
             if (mesh)
             {
                 mesh.text = Wrap(body.Replace(Big, "<size=" + Mathf.RoundToInt(mesh.fontSize * 1.5f) + ">"), wrapChars);
-                // the dynamic font atlas can be rebuilt (new texture) when new characters are added
+                // font atlas may change
                 if (_mr && mesh.font) _mr.material.mainTexture = mesh.font.material.mainTexture;
             }
             else if (_text) _text.text = body;
         }
 
-        /// <summary>TextMesh does not wrap: break lines at spaces, counting only visible characters (not rich-text tags).</summary>
+        // TextMesh has no word wrap
         static string Wrap(string s, int max)
         {
             var sb = new System.Text.StringBuilder(s.Length + 16);

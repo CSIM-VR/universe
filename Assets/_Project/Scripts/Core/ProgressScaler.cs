@@ -2,10 +2,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Scales an object from 0 to its authored size with a 0..1 value.
-    /// Wire IslandSlot.onProgress -> SetProgress to make the lake fill up or a ring grow while holding still.
-    /// </summary>
+    // scale 0..1 from a progress value
     public class ProgressScaler : MonoBehaviour
     {
         public bool hideAtZero = true;

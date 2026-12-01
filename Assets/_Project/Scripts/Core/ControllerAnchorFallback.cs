@@ -5,14 +5,7 @@ using UnityEngine.XR;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Keeps the hands on the real controllers. OVRCameraRig places Left/RightHandAnchor from OVRInput; when OVRInput
-    /// does not report a controller (seen on Quest 3 with Touch Plus) it puts the anchor at the tracking-space origin,
-    /// so the hands lie on the floor. Right after OVRCameraRig updates, this places such an anchor from Unity's XR
-    /// controller pose instead (same tracking space). Also logs what it sees a few times after start, so a device
-    /// build can be checked with: adb logcat -s Unity | grep "\[Rig\]".
-    /// Added at runtime to the OVRCameraRig; needs no setup.
-    /// </summary>
+    // fallback when OVRInput loses a controller (Quest 3 Touch Plus)
     public class ControllerAnchorFallback : MonoBehaviour
     {
         OVRCameraRig _rig;
@@ -73,7 +66,6 @@ namespace Stardust
 
         void Update()
         {
-            // log a few times after start, and again whenever the connected controllers change
             var key = OVRInput.GetConnectedControllers() + "|" + XRHandInput.Device(Hand.Left).isValid + XRHandInput.Device(Hand.Right).isValid;
             bool changed = key != _lastKey;
             _lastKey = key;

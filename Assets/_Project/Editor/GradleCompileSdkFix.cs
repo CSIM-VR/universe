@@ -7,13 +7,6 @@ using UnityEngine;
 
 namespace Stardust.EditorTools
 {
-    /// <summary>
-    /// Keeps the Quest build compiling while the target API stays at 34 (what Meta's Project Setup Tool wants for the
-    /// Store, and what it resets the target to). Meta XR SDK pulls in androidx.core 1.15, which needs compileSdk 35+,
-    /// but Unity compiles against the target API, so Gradle stops in checkReleaseAarMetadata. After Unity writes the
-    /// Gradle project, this raises compileSdk (only compileSdk) in every module to the newest installed Android
-    /// platform that is 35 or higher. targetSdk is left as it is.
-    /// </summary>
     public class GradleCompileSdkFix : IPostGenerateGradleAndroidProject
     {
         const int MinCompileSdk = 35, Fallback = 36;

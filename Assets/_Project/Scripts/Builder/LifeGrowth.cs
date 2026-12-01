@@ -3,12 +3,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Plays one stage of life on an island: objects grow from scale 0 to their full size,
-    /// one after another, and particle systems (fireflies, fish, pollen) start.
-    /// Stage examples: Moss (after ground), Plants (after water), WaterLife (auto), Lotus (after crystal), Animals (all islands alive).
-    /// Put all objects of a stage under one parent, deactivated at start.
-    /// </summary>
+    // one stage of island life
     public class LifeGrowth : MonoBehaviour
     {
         [System.Serializable]
@@ -23,9 +18,8 @@ namespace Stardust
         }
 
         public Stage[] stages;
-        public UnityEngine.Events.UnityEvent<string> onStage = new();   // a stage started growing (sound, effects)
+        public UnityEngine.Events.UnityEvent<string> onStage = new();
 
-        // authored (full) size of every grow object, so a regrow after Wither() reaches the right size
         readonly System.Collections.Generic.Dictionary<Transform, Vector3> _full = new();
 
         void Awake()
@@ -37,7 +31,6 @@ namespace Stardust
                         if (t && !_full.ContainsKey(t)) _full[t] = t.localScale == Vector3.zero ? Vector3.one : t.localScale;
         }
 
-        /// <summary>Everything that has grown shrinks away (island ruined). Stages can be played again afterwards.</summary>
         public void Wither(float duration = 1.2f)
         {
             StopAllCoroutines();

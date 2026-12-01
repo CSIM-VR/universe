@@ -2,14 +2,13 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>Slowly breathes a renderer's colour (used by the soft slot halos). No material instances are created.</summary>
     [RequireComponent(typeof(Renderer))]
     public class SoftPulse : MonoBehaviour
     {
         public Color color = Color.white;
         [Range(0f, 1f)] public float depth = 0.35f;   // how much it dims at the low point
         public float period = 2.4f;                   // seconds per breath
-        public float spin = 8f;                       // degrees per second around the up axis
+        public float spin = 8f;                       // deg/s
 
         Renderer _renderer;
         MaterialPropertyBlock _block;

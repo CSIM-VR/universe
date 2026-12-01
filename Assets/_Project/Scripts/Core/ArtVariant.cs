@@ -2,11 +2,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Shows one of several art variants so instances of the same prefab look different.
-    /// Picks by the trailing number of the owner's name (Island_1 -> variant 0, Island_2 -> 1 ...),
-    /// otherwise by a hash of the name. Purely visual - no gameplay code depends on it.
-    /// </summary>
+    // variant from the name number (Island_2 -> 1)
     public class ArtVariant : MonoBehaviour
     {
         public Transform nameSource;
@@ -22,8 +18,9 @@ namespace Stardust
                 ? Mathf.Max(0, num - 1)
                 : StableHash(n);
             idx %= variants.Length;
-            for (int i = 0; i < variants.Length; i++)
-                if (variants[i]) variants[i].SetActive(i == idx);
+            // the same object may be listed twice
+            foreach (var v in variants) if (v) v.SetActive(false);
+            if (variants[idx]) variants[idx].SetActive(true);
         }
 
         static int StableHash(string s)

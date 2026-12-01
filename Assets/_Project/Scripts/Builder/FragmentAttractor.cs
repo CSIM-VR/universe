@@ -2,10 +2,6 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Builder's "Attract": while the index trigger is held, nearby fragments float toward this hand.
-    /// Radius and distances are in the hand's own scale (so they still feel right if the rig is scaled).
-    /// </summary>
     public class FragmentAttractor : MonoBehaviour
     {
         public Hand hand = Hand.Right;

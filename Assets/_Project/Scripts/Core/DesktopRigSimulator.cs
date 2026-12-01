@@ -3,14 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace Stardust
 {
-    /// <summary>
-    /// Plays the core loop in the Editor without a headset (only active when no XR device is running).
-    /// Turns off OVRCameraRig's tracking and drives the head + right hand with mouse and keyboard:
-    ///   RMB + mouse = look, WASD / QE = move, wheel = hand reach, Tab = touch the artifact
-    ///   Builder:   Space = attract (trigger), LMB = grab / release (grip), R = tilt hand (pour)
-    ///   Destroyer: LMB = punch, F = gentle tap
-    /// Also has a small public API (AimAt, Punch, SetGrip...) used by the automated smoke test.
-    /// </summary>
+    // keyboard / mouse rig when there is no headset
     [DefaultExecutionOrder(-50)]
     public class DesktopRigSimulator : MonoBehaviour
     {
@@ -23,7 +16,7 @@ namespace Stardust
         public PerspectiveSwitcher switcher;
         public CentralArtifact artifact;
 
-        [Header("Feel (rig units = real metres)")]
+        [Header("Feel")]
         public float eyeHeight = 1.6f;
         public float lookSensitivity = 0.12f;
         public float moveSpeed = 1.2f;
@@ -31,13 +24,12 @@ namespace Stardust
         public float builderReach = 0.5f;
         public float destroyerReach = 0.3f;
         public float punchDistance = 0.35f;
-        public float punchTime = 0.12f;       // ~2.9 m/s: breaks a layer / violent in careful mode
+        public float punchTime = 0.12f;
         public float tapTime = 0.45f;         // ~0.8 m/s: a gentle tap
 
         public bool Active { get; private set; }
         public bool IsThrusting => _thrustT >= 0f;
 
-        /// <summary>When set, the right hand is placed exactly here (world space). Used by tests.</summary>
         public Vector3? RightHandOverride { get; set; }
 
         float _yaw, _pitch;
@@ -50,12 +42,11 @@ namespace Stardust
 #if UNITY_EDITOR || UNITY_STANDALONE
             Active = forceSimulation || !UnityEngine.XR.XRSettings.isDeviceActive;
 #else
-            Active = false;   // a headset build (Quest): never simulate, even if XR reports "not active" for a moment at start
+            Active = false;   // never on Quest
 #endif
             XRHandInput.SimulationActive = Active;
             if (!Active) { Debug.Log($"[DesktopRigSimulator] Off (XR device active = {UnityEngine.XR.XRSettings.isDeviceActive})."); enabled = false; return; }
 
-            // stop the Meta rig from overwriting the anchors with (absent) tracking data
             var ovrRig = GetComponent("OVRCameraRig") as Behaviour;
             if (ovrRig) ovrRig.enabled = false;
             if (head) head.localPosition = new Vector3(0f, eyeHeight, 0f);
@@ -64,7 +55,6 @@ namespace Stardust
 
         bool IsDestroyer => switcher != null && switcher.Current == Role.Destroyer;
 
-        // ---------- API (also used by the smoke test) ----------
 
         public void AimAt(Vector3 worldPoint)
         {
@@ -86,11 +76,10 @@ namespace Stardust
         public void SetTilt(bool on) => _tilt = on;
         public void TouchArtifact() => _touchUntil = Time.time + 0.25f;
 
-        // ---------- per frame ----------
 
         void Update()
         {
-            // XR can start a moment after Awake (e.g. the Meta XR Simulator): hand control back to the real rig
+            // XR started late: give control back
             if (!forceSimulation && UnityEngine.XR.XRSettings.isDeviceActive)
             {
                 var ovrRig = GetComponent("OVRCameraRig") as Behaviour;
@@ -175,7 +164,6 @@ namespace Stardust
             float reach = IsDestroyer ? destroyerReach : builderReach;
             if (IsThrusting)
             {
-                // straight out over _thrustDuration, then back twice as slowly
                 _thrustT += Time.deltaTime;
                 float outT = _thrustT / _thrustDuration;
                 float k = outT <= 1f ? outT : Mathf.Max(0f, 1f - (outT - 1f) * 0.5f);
@@ -189,7 +177,6 @@ namespace Stardust
                 else if (Time.time < _touchUntil && artifact) rightHand.position = artifact.transform.position;
                 else rightHand.position = head.TransformPoint(handOffset + Vector3.forward * reach);
 
-                // hand stays upright (yaw only) so a held ice cube only pours when R tilts it
                 Quaternion yawOnly = head.parent.rotation * Quaternion.Euler(0f, _yaw, 0f);
                 rightHand.rotation = yawOnly * Quaternion.Euler(0f, 0f, _tilt ? -110f : 0f);
             }

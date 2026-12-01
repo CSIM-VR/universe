@@ -3,22 +3,14 @@ using UnityEngine;
 
 namespace Stardust
 {
-    /// <summary>
-    /// The asteroids give exactly the materials the three islands need (3 rock, 3 ice, 3 crystal), so one lost
-    /// fragment would make the game impossible to finish. While the Builder is building this:
-    ///  - brings back any free fragment that stayed too far from where it floats (above its island; flew off, got
-    ///    stuck), and
-    ///  - spawns a new one above an island that still needs it when fewer fragments of a material exist than empty
-    ///    slots need it.
-    /// Added at runtime; needs no setup (prefabs and gathering point are read from the islands).
-    /// </summary>
+    // step 2: bring back lost fragments, replace missing ones
     public class FragmentKeeper : MonoBehaviour
     {
-        [Tooltip("A free fragment farther than this from the gathering point (metres, Builder scale) counts as lost.")]
+        [Tooltip("Farther than this from its spot (m) counts as lost.")]
         public float maxDistance = 2.5f;
-        [Tooltip("Seconds a fragment must stay that far before it is brought back.")]
+        [Tooltip("Seconds before it is brought back.")]
         public float lostAfter = 6f;
-        [Tooltip("Seconds after the Builder step starts before missing fragments are replaced (they may still be drifting in).")]
+        [Tooltip("Delay before replacing missing fragments.")]
         public float graceTime = 8f;
         public float checkInterval = 1f;
 
@@ -74,7 +66,6 @@ namespace Stardust
                 else f.Launch(Vector3.zero, _target);
                 Debug.Log($"[FragmentKeeper] {f.type} fragment was lost, brought back to the islands");
             }
-            // forget destroyed fragments
             var gone = new List<MaterialFragment>();
             foreach (var k in _farSince.Keys) if (!k || !seen.Contains(k)) gone.Add(k);
             foreach (var k in gone) _farSince.Remove(k);
@@ -96,7 +87,6 @@ namespace Stardust
                 foreach (var f in all) if (f.type == type) have++;
                 for (int i = have; i < needed && prefab; i++)
                 {
-                    // float it above an island that still needs it and has none of this kind waiting above it
                     Island home = null;
                     foreach (var island in _islands)
                     {
@@ -121,7 +111,6 @@ namespace Stardust
             }
         }
 
-        /// <summary>Where a fragment should be: its own floating spot, or the shared gathering point.</summary>
         Vector3 Home(MaterialFragment f) => f.DriftTarget ? f.DriftPoint : _target.position;
 
         static IslandSlot SlotFor(Island island, MaterialType type)
