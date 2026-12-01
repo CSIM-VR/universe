@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Hold the menu button (left controller, three lines) for <see cref="holdTime"/> seconds to restart the game from

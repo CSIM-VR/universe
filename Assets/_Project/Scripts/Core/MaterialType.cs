@@ -1,4 +1,4 @@
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>The three materials locked inside the asteroids.</summary>
     public enum MaterialType

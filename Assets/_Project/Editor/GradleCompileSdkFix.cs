@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEditor.Android;
 using UnityEngine;
 
-namespace SpaceBetweenUs.EditorTools
+namespace Stardust.EditorTools
 {
     /// <summary>
     /// Keeps the Quest build compiling while the target API stays at 34 (what Meta's Project Setup Tool wants for the

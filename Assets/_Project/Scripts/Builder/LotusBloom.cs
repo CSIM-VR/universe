@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Opens the generated lotus when it appears (outer petals first), then lets it sway gently.

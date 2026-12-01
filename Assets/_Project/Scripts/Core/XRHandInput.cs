@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.XR;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     public enum Hand { Left, Right }
 

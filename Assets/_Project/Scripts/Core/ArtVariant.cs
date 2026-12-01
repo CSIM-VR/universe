@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Shows one of several art variants so instances of the same prefab look different.

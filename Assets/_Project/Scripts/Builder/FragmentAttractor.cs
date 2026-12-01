@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Builder's "Attract": while the index trigger is held, nearby fragments float toward this hand.

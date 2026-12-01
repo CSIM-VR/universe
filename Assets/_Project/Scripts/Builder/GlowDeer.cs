@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// A deer made of light: the reward once all three islands are alive.
@@ -85,7 +85,7 @@ namespace SpaceBetweenUs
             var src = glowMaterial;
             if (!src)
                 foreach (var r in FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                    if (r.sharedMaterial && r.sharedMaterial.shader && r.sharedMaterial.shader.name == "SpaceBetweenUs/GhostHand") { src = r.sharedMaterial; break; }
+                    if (r.sharedMaterial && r.sharedMaterial.shader && r.sharedMaterial.shader.name == "Stardust/GhostHand") { src = r.sharedMaterial; break; }
             if (!src) return null;
             var m = new Material(src) { name = "GlowDeer" };
             if (m.HasProperty("_Fill")) m.SetFloat("_Fill", innerFill);

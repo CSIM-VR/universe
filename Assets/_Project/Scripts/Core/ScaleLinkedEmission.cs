@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Emits less as the parent shrinks (the ice melting into the lake): full rate at its original size,

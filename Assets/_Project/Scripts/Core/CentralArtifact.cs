@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// The crystal gyroscope in the middle of the world. Touching it with either hand asks the flow to switch VS.

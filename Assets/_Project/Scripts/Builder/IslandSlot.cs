@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// A glowing spot on an island that accepts one material, in one of three ways:

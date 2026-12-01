@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// A piece of rock, ice or crystal freed from an asteroid.
@@ -48,12 +48,20 @@ namespace SpaceBetweenUs
             _rb.sleepThreshold = 0f;
         }
 
-        public void Launch(Vector3 velocity, Transform driftTarget)
+        /// <summary>Where it drifts to and floats (with its offset), or null.</summary>
+        public Transform DriftTarget => _driftTarget;
+        public Vector3 DriftPoint => _driftTarget ? _driftTarget.position + _driftOffset : transform.position;
+
+        public void Launch(Vector3 velocity, Transform driftTarget) =>
+            Launch(velocity, driftTarget, Random.insideUnitSphere * driftSpread);
+
+        /// <summary>Launch, then float at exactly driftTarget + offset (world).</summary>
+        public void Launch(Vector3 velocity, Transform driftTarget, Vector3 offset)
         {
             _rb.linearVelocity = velocity;
             _rb.angularVelocity = Random.insideUnitSphere * 2f;
             _driftTarget = driftTarget;
-            _driftOffset = Random.insideUnitSphere * driftSpread;
+            _driftOffset = offset;
             _launchTime = Time.time;
         }
 

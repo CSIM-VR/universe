@@ -2,7 +2,7 @@
 // Bright thin core + wide soft halo across the width, glowing beads that flow from the island (uv.x = 0)
 // towards the asteroid (uv.x = 1), faded at both ends. Colour comes from the LineRenderer gradient * _Color.
 // Additive, no depth write, single-pass stereo ready (Quest).
-Shader "SpaceBetweenUs/LightThread"
+Shader "Stardust/LightThread"
 {
     Properties
     {

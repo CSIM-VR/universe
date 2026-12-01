@@ -3,7 +3,7 @@
 // _Shape: 0 = butterfly wing (round, two lobes, coloured with dark edge and a spot), 1 = dragonfly wing (long, clear,
 // faint veins), 2 = body (thin rounded stick). Alpha blended, double sided, unlit with a gentle self glow so they read
 // in the dark space scene. URP, Quest single-pass stereo ready.
-Shader "SpaceBetweenUs/CritterWing"
+Shader "Stardust/CritterWing"
 {
     Properties
     {

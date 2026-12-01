@@ -176,7 +176,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.3106433
+      value: -0.9848
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -184,11 +184,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.91772234
+      value: 0.1736
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.4617486
+      value: 0.642788
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.x
@@ -196,7 +196,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.8870109
+      value: 0.766044
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.z
@@ -264,11 +264,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7688860736273161338, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: onLost.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7688860736273161338, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: onAlive.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -299,7 +299,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 361d10bca515248aaaca5c880d592743, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.Critters
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.Critters
   wingMaterial: {fileID: 2100000, guid: 8add3485e1c4d4942b31066f6aa44822, type: 2}
   butterflies: 3
   dragonflies: 2
@@ -488,7 +488,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a9e3b093023c442329498ade8fd5b479, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.RevealThreads
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.RevealThreads
   islands:
   - {fileID: 11098015}
   - {fileID: 1935665765}
@@ -675,7 +675,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0058c128b03db41468aa189cdb557d47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.CentralArtifact
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.CentralArtifact
   flow: {fileID: 1933475833}
   glowRenderer: {fileID: 1853808645}
   readyColor: {r: 1, g: 0.85, b: 0.4, a: 1}
@@ -769,7 +769,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3423584773e6046dd9fbf8fa5f90504c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.FragmentGrabber
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.FragmentGrabber
   hand: 0
   grabRadius: 0.12
 --- !u!114 &66793023
@@ -783,7 +783,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3aeae4836e8e4451d99265169d28979e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.FragmentAttractor
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.FragmentAttractor
   hand: 0
   radius: 1.2
   pullStrength: 2.5
@@ -800,7 +800,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1da40f98b183493691eb46e0f3b156d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HandVelocityTracker
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HandVelocityTracker
   smoothing: 0.6
 --- !u!54 &66793025
 Rigidbody:
@@ -5628,7 +5628,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8665330250031366844, guid: 43e40b66aeac54a2a819a20b6ba73c35, type: 3}
       propertyPath: onOpened.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6182,7 +6182,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ee75761226a54dcaa2f90b15515e5fa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HandPose
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HandPose
   hand: 0
   destroyer: 1
   curlSign: -1
@@ -6287,7 +6287,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4a25ce7b46a64cdaba91662d3f123f7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.DestroyerButtonAssist
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.DestroyerButtonAssist
   hand: 1
   assistReach: 0.6
   punchSpeed: 3
@@ -6303,7 +6303,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1da40f98b183493691eb46e0f3b156d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HandVelocityTracker
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HandVelocityTracker
   smoothing: 0.6
 --- !u!54 &535465766
 Rigidbody:
@@ -7006,8 +7006,16 @@ PrefabInstance:
       propertyPath: m_BackGroundColor.r
       value: 0.14112562
       objectReference: {fileID: 0}
+    - target: {fileID: 2037080, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      propertyPath: m_AllowDynamicResolution
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 11400000, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: _trackingOriginType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400000, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      propertyPath: _enableDynamicResolution
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 20000010189485334, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
@@ -7026,6 +7034,10 @@ PrefabInstance:
       propertyPath: m_BackGroundColor.r
       value: 0.14112562
       objectReference: {fileID: 0}
+    - target: {fileID: 20000010189485334, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      propertyPath: m_AllowDynamicResolution
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 20000012175207052, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: m_BackGroundColor.a
       value: 1.0009766
@@ -7041,6 +7053,10 @@ PrefabInstance:
     - target: {fileID: 20000012175207052, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: m_BackGroundColor.r
       value: 0.14112562
+      objectReference: {fileID: 0}
+    - target: {fileID: 20000012175207052, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      propertyPath: m_AllowDynamicResolution
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7079,6 +7095,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 680390184}
+    - targetCorrespondingSourceObject: {fileID: 100006, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1308792662}
+    - targetCorrespondingSourceObject: {fileID: 100002, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1308792661}
+    - targetCorrespondingSourceObject: {fileID: 100000, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1308792660}
   m_SourcePrefab: {fileID: 100100000, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
 --- !u!4 &680390177 stripped
 Transform:
@@ -7126,7 +7151,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5dfafb7a742694c9da61f5ba11c2f644, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.DesktopRigSimulator
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.DesktopRigSimulator
   forceSimulation: 0
   head: {fileID: 680390180}
   leftHand: {fileID: 680390179}
@@ -8756,7 +8781,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.3106433
+      value: 0.9848
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8764,11 +8789,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.91772234
+      value: 0.1736
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.46174866
+      value: -0.642788
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.x
@@ -8776,7 +8801,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.8870108
+      value: 0.766044
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.z
@@ -8844,11 +8869,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7688860736273161338, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: onLost.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7688860736273161338, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: onAlive.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8879,7 +8904,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 361d10bca515248aaaca5c880d592743, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.Critters
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.Critters
   wingMaterial: {fileID: 2100000, guid: 8add3485e1c4d4942b31066f6aa44822, type: 2}
   butterflies: 3
   dragonflies: 2
@@ -9849,7 +9874,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3423584773e6046dd9fbf8fa5f90504c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.FragmentGrabber
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.FragmentGrabber
   hand: 1
   grabRadius: 0.12
 --- !u!114 &1123771868
@@ -9863,7 +9888,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3aeae4836e8e4451d99265169d28979e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.FragmentAttractor
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.FragmentAttractor
   hand: 1
   radius: 1.2
   pullStrength: 2.5
@@ -9880,7 +9905,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1da40f98b183493691eb46e0f3b156d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HandVelocityTracker
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HandVelocityTracker
   smoothing: 0.6
 --- !u!54 &1123771870
 Rigidbody:
@@ -10205,7 +10230,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a9223ad4ad0b34dc39c7e05e16dc89e1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HudFollow
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HudFollow
   head: {fileID: 680390180}
   deadZone: 22
   followTime: 0.35
@@ -10343,7 +10368,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ee75761226a54dcaa2f90b15515e5fa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HandPose
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HandPose
   hand: 1
   destroyer: 0
   curlSign: -1
@@ -10399,7 +10424,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4a25ce7b46a64cdaba91662d3f123f7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.DestroyerButtonAssist
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.DestroyerButtonAssist
   hand: 0
   assistReach: 0.6
   punchSpeed: 3
@@ -10415,7 +10440,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1da40f98b183493691eb46e0f3b156d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HandVelocityTracker
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HandVelocityTracker
   smoothing: 0.6
 --- !u!54 &1198249773
 Rigidbody:
@@ -10810,6 +10835,153 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1677617986}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1308792657 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100000, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+  m_PrefabInstance: {fileID: 680390176}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1308792658 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100002, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+  m_PrefabInstance: {fileID: 680390176}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1308792659 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100006, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
+  m_PrefabInstance: {fileID: 680390176}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1308792660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308792657}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!114 &1308792661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308792658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!114 &1308792662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308792659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1308958125
 GameObject:
   m_ObjectHideFlags: 0
@@ -13267,7 +13439,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d6784cb0c9922428bb87e7a9df4dc7fd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.ShootingStars
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.ShootingStars
   trailMaterial: {fileID: 2100000, guid: 6bfd5e767164849a4b5b154726b876f9, type: 2}
   interval: {x: 8, y: 15}
   duration: {x: 0.7, y: 1.2}
@@ -13833,7 +14005,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8665330250031366844, guid: 43e40b66aeac54a2a819a20b6ba73c35, type: 3}
       propertyPath: onOpened.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17579,7 +17751,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1413a1058fc9b4e97936ba33a8815cb2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.FlowHints
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.FlowHints
   flow: {fileID: 1933475833}
   switcher: {fileID: 1933475834}
   simulator: {fileID: 680390184}
@@ -17904,7 +18076,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ee75761226a54dcaa2f90b15515e5fa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HandPose
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HandPose
   hand: 0
   destroyer: 0
   curlSign: -1
@@ -18046,7 +18218,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3cd99b9751b94b059f4544f562516c8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.SoundDirector
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.SoundDirector
   ambBuilder: {fileID: 8300000, guid: be977cbb2166f40c0aef93dbaa86e960, type: 3}
   ambDestroyer: {fileID: 8300000, guid: 90ef012e089bf46abb5e90673709b8e7, type: 3}
   ambVolume: 0.35
@@ -19269,7 +19441,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8665330250031366844, guid: 43e40b66aeac54a2a819a20b6ba73c35, type: 3}
       propertyPath: onOpened.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19440,7 +19612,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 065b11653ba7443c08852a9a54bdf02c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.GameFlowManager
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.GameFlowManager
   switcher: {fileID: 1933475834}
   asteroidsToOpen: 3
   islandsToBuild: 3
@@ -19457,7 +19629,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 40440467}
-        m_TargetAssemblyTypeName: SpaceBetweenUs.RevealThreads, Assembly-CSharp
+        m_TargetAssemblyTypeName: Stardust.RevealThreads, Assembly-CSharp
         m_MethodName: Play
         m_Mode: 0
         m_Arguments:
@@ -19479,7 +19651,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8ec0a2765c9a431caf3c0383fce4438, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.PerspectiveSwitcher
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.PerspectiveSwitcher
   xrOrigin: {fileID: 680390182}
   xrCamera: {fileID: 680390181}
   builderAnchor: {fileID: 1940723518}
@@ -19511,7 +19683,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2efc268f2b2414c6fafaebb48de3ad22, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.FragmentKeeper
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.FragmentKeeper
   maxDistance: 2.5
   lostAfter: 6
   graceTime: 8
@@ -19527,7 +19699,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 54ae5f0cd34ba4b1c8360f28711aaee2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.SwitchButton
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.SwitchButton
   flow: {fileID: 1933475833}
 --- !u!4 &1933475837
 Transform:
@@ -19578,7 +19750,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.6
+      value: 1.0
       objectReference: {fileID: 0}
     - target: {fileID: 7529597079362448056, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -19658,11 +19830,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7688860736273161338, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: onLost.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7688860736273161338, guid: c55c38c60f188446a888b3a30f9d5d8d, type: 3}
       propertyPath: onAlive.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: SpaceBetweenUs.GameFlowManager, Assembly-CSharp
+      value: Stardust.GameFlowManager, Assembly-CSharp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19693,7 +19865,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 361d10bca515248aaaca5c880d592743, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.Critters
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.Critters
   wingMaterial: {fileID: 2100000, guid: 8add3485e1c4d4942b31066f6aa44822, type: 2}
   butterflies: 3
   dragonflies: 2
@@ -20401,7 +20573,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ee75761226a54dcaa2f90b15515e5fa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.HandPose
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.HandPose
   hand: 1
   destroyer: 1
   curlSign: -1

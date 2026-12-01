@@ -2319,7 +2319,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e9b54e2228044251aeb7d57a79b4a72, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.ScaleLinkedEmission
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.ScaleLinkedEmission
   goneAt: 0.4
 --- !u!1 &6314686031686956585
 GameObject:
@@ -2565,7 +2565,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfba2d6ffa974476894b5165d1140644, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.MaterialFragment
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.MaterialFragment
   type: 1
   driftDelay: 2
   driftSpeed: 4

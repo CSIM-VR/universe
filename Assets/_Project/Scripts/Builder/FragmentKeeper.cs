@@ -1,13 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// The asteroids give exactly the materials the three islands need (3 rock, 3 ice, 3 crystal), so one lost
     /// fragment would make the game impossible to finish. While the Builder is building this:
-    ///  - brings back any free fragment that stayed too far from the gathering point (flew off, got stuck), and
-    ///  - spawns a new one at the gathering point when fewer fragments of a material exist than empty slots need it.
+    ///  - brings back any free fragment that stayed too far from where it floats (above its island; flew off, got
+    ///    stuck), and
+    ///  - spawns a new one above an island that still needs it when fewer fragments of a material exist than empty
+    ///    slots need it.
     /// Added at runtime; needs no setup (prefabs and gathering point are read from the islands).
     /// </summary>
     public class FragmentKeeper : MonoBehaviour
@@ -62,13 +64,14 @@ namespace SpaceBetweenUs
             foreach (var f in all)
             {
                 seen.Add(f);
-                bool far = !f.IsHeld && (f.transform.position - _target.position).magnitude > maxDistance;
+                bool far = !f.IsHeld && (f.transform.position - Home(f)).magnitude > maxDistance;
                 if (!far) { _farSince.Remove(f); continue; }
                 if (!_farSince.TryGetValue(f, out float since)) { _farSince[f] = now; continue; }
                 if (now - since < lostAfter) continue;
                 _farSince.Remove(f);
-                f.transform.position = _target.position + Random.insideUnitSphere * 0.15f;
-                f.Launch(Vector3.zero, _target);
+                f.transform.position = Home(f);
+                if (f.DriftTarget) f.Launch(Vector3.zero, f.DriftTarget, f.DriftPoint - f.DriftTarget.position);
+                else f.Launch(Vector3.zero, _target);
                 Debug.Log($"[FragmentKeeper] {f.type} fragment was lost, brought back to the islands");
             }
             // forget destroyed fragments
@@ -93,12 +96,33 @@ namespace SpaceBetweenUs
                 foreach (var f in all) if (f.type == type) have++;
                 for (int i = have; i < needed && prefab; i++)
                 {
-                    var f = Instantiate(prefab, _target.position + Random.insideUnitSphere * 0.15f, Random.rotation);
-                    f.Launch(Vector3.zero, _target);
+                    // float it above an island that still needs it and has none of this kind waiting above it
+                    Island home = null;
+                    foreach (var island in _islands)
+                    {
+                        var slot = SlotFor(island, type);
+                        if (!slot || slot.IsFilled) continue;
+                        bool waiting = false;
+                        foreach (var g in all) if (g && g.type == type && g.DriftTarget == island.HoverPoint) waiting = true;
+                        if (!waiting) { home = island; break; }
+                    }
+                    if (home)
+                    {
+                        var f = Instantiate(prefab, home.HoverPoint.position + home.HoverOffset(type), Random.rotation);
+                        home.SendToHover(f, Vector3.zero);
+                    }
+                    else
+                    {
+                        var f = Instantiate(prefab, _target.position + Random.insideUnitSphere * 0.15f, Random.rotation);
+                        f.Launch(Vector3.zero, _target);
+                    }
                     Debug.Log($"[FragmentKeeper] a {type} fragment was missing ({have}/{needed}), made a new one");
                 }
             }
         }
+
+        /// <summary>Where a fragment should be: its own floating spot, or the shared gathering point.</summary>
+        Vector3 Home(MaterialFragment f) => f.DriftTarget ? f.DriftPoint : _target.position;
 
         static IslandSlot SlotFor(Island island, MaterialType type)
         {

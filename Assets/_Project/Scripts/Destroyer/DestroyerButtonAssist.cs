@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Button alternative to punching (handy in the Meta XR Simulator, where a real fast punch is hard to fake,

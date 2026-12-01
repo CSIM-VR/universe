@@ -946,7 +946,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfba2d6ffa974476894b5165d1140644, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.MaterialFragment
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.MaterialFragment
   type: 2
   driftDelay: 2
   driftSpeed: 4

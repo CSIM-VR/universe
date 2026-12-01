@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Every few seconds a shooting star streaks across the upper sky, far from the player (a short glowing trail).

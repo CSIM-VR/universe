@@ -330,7 +330,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 225019330f8dd4c569c2324d88a2a1f4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.Asteroid
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.Asteroid
   shellVisual: {fileID: 441667275322302721}
   insideVisual: {fileID: 7807899594981331980}
   coreVisual: {fileID: 722294022927242584}
@@ -2153,7 +2153,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58ae6f34890454b6e8071dad232371af, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.ArtVariant
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.ArtVariant
   nameSource: {fileID: 1178313972858393739}
   variants:
   - {fileID: 4738239657650502491}

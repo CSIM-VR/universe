@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Small moving life on one island:
@@ -14,7 +14,7 @@ namespace SpaceBetweenUs
     /// </summary>
     public class Critters : MonoBehaviour
     {
-        [Tooltip("SpaceBetweenUs/CritterWing material. Empty = no butterflies / dragonflies.")]
+        [Tooltip("Stardust/CritterWing material. Empty = no butterflies / dragonflies.")]
         public Material wingMaterial;
         public int butterflies = 3;
         public int dragonflies = 2;

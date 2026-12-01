@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// A dead asteroid with three layers: shell (rock) -> inside (ice) -> core (crystal).
@@ -30,6 +30,8 @@ namespace SpaceBetweenUs
         public MaterialFragment crystalPrefab;
         public int fragmentsPerLayer = 3;
         public Transform islandsDriftTarget;
+        [Tooltip("Send the freed materials to float above this asteroid's own island (the one the reveal thread links it to) instead of the shared drift target.")]
+        public bool floatAboveIsland = true;
         [Tooltip("Fragments spawn inside this radius around the centre (world units).")]
         public float spawnSpread = 0.6f;
 
@@ -63,7 +65,36 @@ namespace SpaceBetweenUs
         int _taps;
         float _lastHit;
 
-        void Start() => ShowLayer(0);
+        Island _island;
+
+        void Start()
+        {
+            ShowLayer(0);
+            if (floatAboveIsland) _island = MatchingIsland();
+        }
+
+        /// <summary>Asteroid i belongs to island i (the same pairs the reveal threads link); else by name order.</summary>
+        Island MatchingIsland()
+        {
+            var threads = FindAnyObjectByType<RevealThreads>();
+            if (threads && threads.asteroids != null && threads.islands != null)
+                for (int i = 0; i < threads.asteroids.Length && i < threads.islands.Length; i++)
+                {
+                    var a = threads.asteroids[i];
+                    if (a && threads.islands[i] && (a == transform || transform.IsChildOf(a) || a.IsChildOf(transform)))
+                    {
+                        var isl = threads.islands[i].GetComponentInParent<Island>();
+                        if (!isl) isl = threads.islands[i].GetComponentInChildren<Island>();
+                        if (isl) return isl;
+                    }
+                }
+            var asteroids = FindObjectsByType<Asteroid>(FindObjectsSortMode.None);
+            var islands = FindObjectsByType<Island>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            System.Array.Sort(asteroids, (x, y) => string.CompareOrdinal(x.name, y.name));
+            System.Array.Sort(islands, (x, y) => string.CompareOrdinal(x.name, y.name));
+            int k = System.Array.IndexOf(asteroids, this);
+            return k >= 0 && k < islands.Length ? islands[k] : null;
+        }
 
         public bool IsOpen => _layer >= 3;
 
@@ -176,7 +207,8 @@ namespace SpaceBetweenUs
                     continue;
                 }
                 Vector3 v = (d + Random.insideUnitSphere * 0.6f).normalized * speed;
-                f.Launch(v, islandsDriftTarget);
+                if (_island) _island.SendToHover(f, v);
+                else f.Launch(v, islandsDriftTarget);
             }
         }
 

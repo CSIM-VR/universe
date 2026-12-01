@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Plays the core loop in the Editor without a headset (only active when no XR device is running).

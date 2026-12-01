@@ -1,4 +1,4 @@
-# The Space Between Us · Stardust: development details
+# Stardust: development details
 
 The full notes that used to be in the README: setup, folders, collaboration, scene wiring, the prototype in detail, art pass, assets, troubleshooting.
 
@@ -55,7 +55,7 @@ Assets/
 
 | Area                   | What                                                                                                                                                                  | Main scripts                                                |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| **World + switch**     | XR rig, central artifact, perspective switch (grow / shrink ×20 in one shared space, hands, x-ray layer), role echo, 3-step flow                                      | `PerspectiveSwitcher`, `GameFlowManager`, `CentralArtifact` |
+| **World + switch**     | XR rig, central artifact, perspective switch (one world seen at ×1 and ×20, one fade transition VS1 → VS2 with a title card, hands, x-ray layer), role echo, 3-step flow                                      | `PerspectiveSwitcher`, `GameFlowManager`, `CentralArtifact` |
 | **Destroyer**          | Asteroid layers (shell → inside → core), punch / pull apart / throw, fragments falling to the islands below (exactly one of each material per asteroid), x-ray shader | `Asteroid`, `MaterialFragment`, `HandVelocityTracker`       |
 | **Builder**            | Attract fragments, place rock, pour ice, plant crystal, island state                                                                                                  | `FragmentAttractor`, `IslandSlot`, `Island`                 |
 | **Life + art + sound** | Moss / grass spreading, lake + stream, lotus, fireflies; swimming fish, butterflies, dragonflies, deer of light; sky, shooting stars, sounds                          | `LifeGrowth`, `Critters` + assets                           |
@@ -97,7 +97,7 @@ Ground = Rock / Place, Lake = Ice / Pour, Lotus spot = Crystal / HoldStill (in t
 
 **Builder hands:** `FragmentAttractor` on each hand anchor (choose `LTouch` / `RTouch`; reads the index trigger via `OVRInput`) + tag `PlayerHand`. Teleport: Meta **Teleport** building block, only onto the islands.
 
-**Switch:** `PerspectiveSwitcher` on a manager object (`xrOrigin` = the OVRCameraRig root, `xrCamera` = CenterEyeAnchor's camera, builder / destroyer anchors (same spot: the Destroyer grows where the Builder stands), builder-only / destroyer-only objects, fade canvas for the optional plain fade).
+**Switch:** `PerspectiveSwitcher` on a manager object (`xrOrigin` = the OVRCameraRig root, `xrCamera` = CenterEyeAnchor's camera, builder / destroyer anchors (same spot: the Destroyer grows where the Builder stands), builder-only / destroyer-only objects, fade canvas for the transition). `cardTransition` (on): the switch is a fade to black with a title card, and the game opens on a VS1 card; untick it for the old grow / shrink in place. `hideOtherWorld` (off): if ticked, the Destroyer does not see the `Islands` and the Builder does not see the `Asteroids` until the reveal (renderers and lights only; scripts keep running).
 `CentralArtifact` on the artifact (trigger collider), linked to `GameFlowManager`.
 
 ---
@@ -162,7 +162,7 @@ The game scene is `Assets/_Project/Scenes/Universe.unity` with its prefabs and m
 
 ### 9.1 Menus
 
-There is no **Space Between Us** menu any more. The scene-building and art-switching tools, the smoke test, Prepare Quest Build and the shader report were removed with the move to a hand-built scene; they are only in git history. Two editor scripts remain and run on their own during an Android build: `QuestBuildSetup` (controllers only) and `GradleCompileSdkFix` (§9.6).
+There is no project menu any more. The scene-building and art-switching tools, the smoke test, Prepare Quest Build and the shader report were removed with the move to a hand-built scene; they are only in git history. Two editor scripts remain and run on their own during an Android build: `QuestBuildSetup` (controllers only) and `GradleCompileSdkFix` (§9.6).
 
 ### 9.2 What it looks like now
 
@@ -173,7 +173,7 @@ There is no **Space Between Us** menu any more. The scene-building and art-switc
   - Becoming the Destroyer: your hands turn blue and you **grow in place** (3 s, ×1 → ×20 around your feet). You rise straight up past the islands, which stay at your feet as a tiny model, and arrive right at the asteroids. The fragments you knock out fall down onto the islands below you.
   - Going back is the exact reverse: you **sink back down** from the asteroids and land among the islands.
   - The game starts as the giant (`PerspectiveSwitcher.startRole` = Destroyer), with the three asteroids in a row in front of you.
-  - Island size: the islands are at scale 2, 1.6 m from the centre. Scale an `Island_*` object as a whole and plants, fish, butterflies and the glowing deer grow with it; move them apart if they would overlap.
+  - Island size: the islands are at scale 2, 1.0 m from where the Builder stands (left, front, right at -80° / 0° / +80°). Each asteroid's rock, ice and crystal float in a row above its own island (the island the reveal thread links it to), on the Builder's side: tune Hover Height / Inset / Gap on the island. Scale an `Island_*` object as a whole and plants, fish, butterflies and the glowing deer grow with it; move them apart if they would overlap.
   - The hint panel shows **GROWING ×n / SHRINKING ×n** during the move.
   - Comfort: the scale follows a log curve (steady doubling); if you moved while in one role, the rig glides back to the anchor during the same motion.
   - Tune **Grow Time** on `PerspectiveSwitcher` (GameSystems), or untick **Grow Transition** for the old fade. Move the asteroids and anchors (`Anchors/Anchor_Builder`, `Anchor_Destroyer`, `IslandsDriftTarget`) in the scene.
@@ -241,7 +241,7 @@ Without the simulator, the desktop controls from §8 apply.
 
 ### 9.6 Building for Quest
 
-1. Already set (no menu needed): package name `com.csimvr.spacebetweenus` and target API 34 (what Meta's Project Setup Tool asks for) in the Meta Quest build profile, and only `Universe` in the build settings. Every Android build also forces controllers only (`QuestBuildSetup`). The Meta XR SDK needs compileSdk 35+, so `GradleCompileSdkFix.cs` raises only compileSdk in the generated Gradle project to the newest installed platform (36). Without it Gradle fails in `checkReleaseAarMetadata`.
+1. Already set (no menu needed): package name `com.csimvr.stardust` and target API 34 (what Meta's Project Setup Tool asks for) in the Meta Quest build profile, and only `Universe` in the build settings. Every Android build also forces controllers only (`QuestBuildSetup`). The Meta XR SDK needs compileSdk 35+, so `GradleCompileSdkFix.cs` raises only compileSdk in the generated Gradle project to the newest installed platform (36). Without it Gradle fails in `checkReleaseAarMetadata`.
 2. \*File → Build Profiles → **Meta Quest\*** (active; Android, IL2CPP, ARM64, min API 32, OpenXR) → **Build** for an `.apk`, or **Build And Run** with the headset plugged in.
 3. Install on a Quest in developer mode: drag the `.apk` into Meta Quest Developer Hub, or `adb install -r universe.apk`. It shows under _Unknown sources_ in the app library.
 

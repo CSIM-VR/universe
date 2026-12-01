@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// One floating island. Listens to its three slots and runs the life succession:
@@ -32,6 +32,14 @@ namespace SpaceBetweenUs
         [Tooltip("Ignore further hits for this long after a ruin (several fragments arrive together).")]
         public float ruinCooldown = 1.5f;
 
+        [Header("Where its materials float (above the island, on the Builder's side)")]
+        [Tooltip("Height of the floating materials above the island's centre (metres, at island scale 1).")]
+        public float hoverHeight = 0.24f;
+        [Tooltip("How far the floating materials sit from the island's centre toward the Builder (metres, island scale 1).")]
+        public float hoverInset = 0.2f;
+        [Tooltip("Gap between the rock, the ice and the crystal (metres, island scale 1).")]
+        public float hoverGap = 0.08f;
+
         public UnityEvent onAlive;
         [Tooltip("Was alive and got ruined -> GameFlowManager.IslandLost()")]
         public UnityEvent onLost;
@@ -39,6 +47,40 @@ namespace SpaceBetweenUs
         public bool WasRuined { get; private set; }
 
         float _lastRuin = -99f;
+        Transform _hover;
+
+        /// <summary>
+        /// The spot this island's materials float at: above the island, slightly toward where the Builder stands, so
+        /// they are within reach. Each material keeps its own place in a row: rock left, ice middle, crystal right.
+        /// </summary>
+        public Transform HoverPoint
+        {
+            get
+            {
+                if (_hover) return _hover;
+                var sw = FindAnyObjectByType<PerspectiveSwitcher>();
+                Vector3 me = sw && sw.builderAnchor ? sw.builderAnchor.position : Vector3.zero;
+                Vector3 c = transform.position, to = me - c;
+                to.y = 0f;
+                to = to.sqrMagnitude > 1e-4f ? to.normalized : Vector3.back;
+                float s = transform.lossyScale.x;
+                _hover = new GameObject("HoverPoint").transform;
+                // facing the Builder: its right is the Builder's right
+                _hover.SetPositionAndRotation(c + to * hoverInset * s + Vector3.up * hoverHeight * s, Quaternion.LookRotation(-to, Vector3.up));
+                _hover.SetParent(transform, true);
+                return _hover;
+            }
+        }
+
+        /// <summary>World offset from <see cref="HoverPoint"/> for one material (rock left, ice middle, crystal right).</summary>
+        public Vector3 HoverOffset(MaterialType type)
+        {
+            int i = type == MaterialType.Rock ? -1 : type == MaterialType.Ice ? 0 : 1;
+            return HoverPoint.right * (i * hoverGap * transform.lossyScale.x);
+        }
+
+        /// <summary>Send a fragment to float at its place above this island.</summary>
+        public void SendToHover(MaterialFragment f, Vector3 velocity) => f.Launch(velocity, HoverPoint, HoverOffset(f.type));
 
         void OnEnable()
         {
@@ -120,7 +162,7 @@ namespace SpaceBetweenUs
             var pos = transform.position + Vector3.up * 0.12f * s + Random.insideUnitSphere * 0.08f * s;
             var f = Instantiate(prefab, pos, Random.rotation);
             var dir = (pos - point + Vector3.up * 0.1f * s).normalized;
-            f.Launch((dir + Random.insideUnitSphere * 0.4f).normalized * scatterSpeed * s, driftTarget);
+            SendToHover(f, (dir + Random.insideUnitSphere * 0.4f).normalized * scatterSpeed * s);
         }
 
         void Burst(Vector3 point, int count)

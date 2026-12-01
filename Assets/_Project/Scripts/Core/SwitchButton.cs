@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Pressing any face button (A / B on the right controller, X / Y on the left) does the same as touching the

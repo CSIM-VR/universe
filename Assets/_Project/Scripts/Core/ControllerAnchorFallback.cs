@@ -3,7 +3,7 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.XR;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Keeps the hands on the real controllers. OVRCameraRig places Left/RightHandAnchor from OVRInput; when OVRInput

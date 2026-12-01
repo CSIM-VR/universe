@@ -1,7 +1,7 @@
 // "Hand of light": almost clear in the middle, glowing at the silhouette (fresnel), with a slow shimmer
 // running up the hand. A depth-only pass first so only the outer surface glows (no see-through fingers).
 // Additive, URP, single-pass stereo ready (Quest). Works on skinned meshes.
-Shader "SpaceBetweenUs/GhostHand"
+Shader "Stardust/GhostHand"
 {
     Properties
     {

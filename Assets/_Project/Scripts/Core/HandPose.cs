@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Curls the fingers of the Meta hand model (OculusHand_L/R bones: b_l_index1 ... b_r_pinky3).

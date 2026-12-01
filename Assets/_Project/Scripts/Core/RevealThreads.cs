@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Step 3 (reveal): threads of light grow from each island to the asteroid it came from.
@@ -15,7 +15,7 @@ namespace SpaceBetweenUs
     {
         public Transform[] islands;
         public Transform[] asteroids;
-        [Tooltip("SpaceBetweenUs/LightThread material (falls back to anything that works on a LineRenderer).")]
+        [Tooltip("Stardust/LightThread material (falls back to anything that works on a LineRenderer).")]
         public Material threadMaterial;
         public float width = 0.02f;
         public float growTime = 4f;

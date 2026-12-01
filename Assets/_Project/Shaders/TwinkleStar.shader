@@ -1,7 +1,7 @@
 // Star particles that twinkle: each star gets its own speed and phase from the particle's stable random
 // (custom vertex stream: UV0.xy + StableRandom.x in UV0.z, set by StarTwinkle / the art swap).
 // Soft round dot drawn procedurally (no texture), a few stars flare now and then. Additive, URP, Quest stereo ready.
-Shader "SpaceBetweenUs/TwinkleStar"
+Shader "Stardust/TwinkleStar"
 {
     Properties
     {

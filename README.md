@@ -1,4 +1,4 @@
-# The Space Between Us · Stardust (Unity VR)
+# Stardust (Unity VR)
 
 A VR experience with two Virtual Subjectivenesses in one world: the **Destroyer** breaks dead asteroids to free rock, ice and crystal; the **Builder** uses them to bring floating islands to life.
 
@@ -17,12 +17,12 @@ Unity 6.6 (exact build in `ProjectSettings/ProjectVersion.txt`) · URP · Meta X
 | Does | Punches asteroids open with **blue hands of light** to free the materials                                    | Pulls, grabs and places fragments with **gold hands of light**; pours water, plants crystals |
 | Feel | Power; low, dark ambience                                                                                    | Care and detail; warmer ambience                                                             |
 
-Both share **one space and one spot**: you switch by growing / shrinking in place in 3 s (×1 ↔ ×20), with no cut and no teleport. The role you leave stays behind as a faint glowing echo. Destruction gives the material for creation; at the end, threads of light show the two were never separate.
+**One world, two VSs**: both roles see the same world at a different size. The giant looks down at the islands like a tiny model at their feet; the Builder looks up at the asteroids they broke, now huge above them. The switch is **one transition**: the screen fades to black, a title card (**TRANSITION · VS2 · THE BUILDER**) appears, and you arrive as the Builder. The role you leave stays behind as a faint glowing echo. Destruction gives the material for creation; at the end, threads of light show the two were never separate.
 
 **Flow (3 steps)**
 
-1. **Destroyer:** punch each of the 3 asteroids 3 times: rock → ice → crystal (9 pieces, exactly enough for 3 islands). Press A / B to shrink.
-2. **Builder:** give each island rock → gold ring, ice → blue ring, crystal → violet ring.
+1. **Destroyer:** punch each of the 3 asteroids 3 times: rock → ice → crystal (9 pieces, exactly enough for 3 islands). Press A / B (or touch the gold gem) for the transition to VS2. It is one-way.
+2. **Builder:** the 3 islands are around you, within a half step (left, front, right); each one's rock, ice and crystal float right above it. Give each island rock → gold ring, ice → blue ring, crystal → violet ring.
 3. **Reveal** (automatic when all 3 islands are alive): the world stands still, threads of light link each island to its asteroid. _"Were we ever truly separate?"_
 
 **What grows on each island**
@@ -41,10 +41,10 @@ Both share **one space and one spot**: you switch by growing / shrinking in plac
 
 **On-screen hints**
 
-- A small panel floats in front of you and follows when you look away. It has the same layout in every step: **role + step** → **GOAL** → **HOW** → **DONE** (progress) → **KEYS**.
+- A small panel is fixed in the top-left corner of your view. It has the same layout in every step: **role + step** → **GOAL** → **HOW** → **DONE** (progress) → **KEYS**.
 - Destroyer: one dot per opened asteroid (●●○ 2 / 3). When all are open, a gold **► NEXT: press A / B to become the Builder** appears.
 - Builder: three dots per island in the material colours (rock gold, ice blue, crystal violet; grey ring = still missing); an island's name turns gold when it is alive.
-- While switching it shows **GROWING ×n / SHRINKING ×n**. At the end only the closing line remains.
+- The game opens on a black **VS1 · THE DESTROYER** card; the transition shows a **VS2 · THE BUILDER** card. At the end only the closing line remains.
 
 ---
 

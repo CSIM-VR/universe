@@ -3,11 +3,11 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-namespace SpaceBetweenUs.EditorTools
+namespace Stardust.EditorTools
 {
     /// <summary>
     /// Runs before every Android build (no menu): turns hand tracking off, controllers only.
-    /// Package name (com.csimvr.spacebetweenus), target API 34 and the scene list are already saved in the
+    /// Package name (com.csimvr.stardust), target API 34 and the scene list are already saved in the
     /// Meta Quest build profile and the build settings. androidx.core 1.15 from the Meta XR SDK needs compileSdk 35+;
     /// GradleCompileSdkFix raises only compileSdk in the generated Gradle project, so the target can stay 34.
     /// </summary>

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Size cue: when you switch, a glowing "echo" of the self you leave stays behind, frozen in the pose you had.
@@ -24,7 +24,8 @@ namespace SpaceBetweenUs
         internal static void AddToScene()
         {
             var sw = FindAnyObjectByType<PerspectiveSwitcher>();
-            if (sw && !FindAnyObjectByType<RoleEcho>()) sw.gameObject.AddComponent<RoleEcho>();   // finds the switcher itself
+            // if each role only sees its own world, there is no echo of the other self either
+            if (sw && !sw.hideOtherWorld && !FindAnyObjectByType<RoleEcho>()) sw.gameObject.AddComponent<RoleEcho>();   // finds the switcher itself
         }
 
         void OnEnable()

@@ -230,7 +230,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a4827cbd43454cf6b2d6d1b52c16d30, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.SoftPulse
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.SoftPulse
   color: {r: 1.3058823, g: 0.9882353, b: 1.8, a: 1}
   depth: 0.35
   period: 2.4
@@ -334,7 +334,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0df6ecc55d40a4652bb09539b0b17b3e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.IslandSlot
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.IslandSlot
   accepts: 1
   mode: 1
   magnetRadius: 0.35
@@ -350,7 +350,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6976516368534023372}
-        m_TargetAssemblyTypeName: SpaceBetweenUs.ProgressScaler, Assembly-CSharp
+        m_TargetAssemblyTypeName: Stardust.ProgressScaler, Assembly-CSharp
         m_MethodName: SetProgress
         m_Mode: 0
         m_Arguments:
@@ -620,7 +620,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a372146c6ed148dfa129cb759767b6d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.StreamReveal
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.StreamReveal
   water: {fileID: 199581002244693388}
   fullScale: 0.24
   runTime: 2.5
@@ -2369,7 +2369,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58ae6f34890454b6e8071dad232371af, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.ArtVariant
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.ArtVariant
   nameSource: {fileID: 7529597079362448056}
   variants:
   - {fileID: 1706909048098061869}
@@ -2477,7 +2477,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a4827cbd43454cf6b2d6d1b52c16d30, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.SoftPulse
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.SoftPulse
   color: {r: 1.6, g: 1.254902, b: 0.5647059, a: 1}
   depth: 0.35
   period: 2.4
@@ -8732,7 +8732,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a4827cbd43454cf6b2d6d1b52c16d30, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.SoftPulse
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.SoftPulse
   color: {r: 1.3058823, g: 0.9882353, b: 1.8, a: 1}
   depth: 0.35
   period: 2.4
@@ -10037,7 +10037,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a4827cbd43454cf6b2d6d1b52c16d30, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.SoftPulse
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.SoftPulse
   color: {r: 0.7968628, g: 1.3992157, b: 1.6, a: 1}
   depth: 0.35
   period: 2.4
@@ -12171,7 +12171,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a372146c6ed148dfa129cb759767b6d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.StreamReveal
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.StreamReveal
   water: {fileID: 199581002244693388}
   fullScale: 0.24
   runTime: 2.5
@@ -15235,7 +15235,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0df6ecc55d40a4652bb09539b0b17b3e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.IslandSlot
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.IslandSlot
   accepts: 2
   mode: 2
   magnetRadius: 0.35
@@ -15251,7 +15251,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8148005861143391617}
-        m_TargetAssemblyTypeName: SpaceBetweenUs.ProgressScaler, Assembly-CSharp
+        m_TargetAssemblyTypeName: Stardust.ProgressScaler, Assembly-CSharp
         m_MethodName: SetProgress
         m_Mode: 0
         m_Arguments:
@@ -20172,7 +20172,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0df6ecc55d40a4652bb09539b0b17b3e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.IslandSlot
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.IslandSlot
   accepts: 0
   mode: 0
   magnetRadius: 0.35
@@ -20720,7 +20720,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a372146c6ed148dfa129cb759767b6d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.StreamReveal
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.StreamReveal
   water: {fileID: 199581002244693388}
   fullScale: 0.24
   runTime: 2.5
@@ -21366,7 +21366,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 424ffcad3ee7544b39acfe6852adf804, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.Island
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.Island
   groundSlot: {fileID: 4917076922076186429}
   waterSlot: {fileID: 655225189787129068}
   lifeSlot: {fileID: 5180227977623442566}
@@ -21396,7 +21396,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 070fe4d3c0b84454f903b83bba2a94c6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.LifeGrowth
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.LifeGrowth
   stages:
   - name: Moss
     growObjects:
@@ -27196,7 +27196,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ddaae21cf975c43859557b3d6ba85b2f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.ProgressScaler
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.ProgressScaler
   hideAtZero: 1
 --- !u!1 &8713121746651295055
 GameObject:
@@ -27391,7 +27391,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ddaae21cf975c43859557b3d6ba85b2f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.ProgressScaler
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.ProgressScaler
   hideAtZero: 1
 --- !u!1 &8767086042597322934
 GameObject:
@@ -28674,7 +28674,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58ae6f34890454b6e8071dad232371af, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpaceBetweenUs.ArtVariant
+  m_EditorClassIdentifier: Assembly-CSharp::Stardust.ArtVariant
   nameSource: {fileID: 7529597079362448056}
   variants:
   - {fileID: 3604634609061575165}

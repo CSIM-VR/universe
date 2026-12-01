@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Builder's grab: press grip near a fragment to hold it, release grip to let go (with the hand's velocity).

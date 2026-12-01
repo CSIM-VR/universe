@@ -109,7 +109,7 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
-# ---- Space Between Us: local-only assets (unused by the game, or too big for GitHub) ----
+# ---- Stardust: local-only assets (unused by the game, or too big for GitHub) ----
 # Original full-size Nebula 02 sky (the project uses a 4096x3072 copy)
 /_Backup/
 # Asset packs not used by the game (Apply Imported Art falls back without them)

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Prototype HUD: a small text in front of the eyes telling the player the goal of the current step.
@@ -53,7 +53,7 @@ namespace SpaceBetweenUs
         string Destroyer()
         {
             var sb = new System.Text.StringBuilder();
-            sb.Append($"{Big}<b>{C(Blue, "DESTROYER")}</b></size>   {C(Grey, "step 1 of 2  \u00B7  you are the giant")}\n\n");
+            sb.Append($"{Big}<b>{C(Blue, "VS1  DESTROYER")}</b></size>   {C(Grey, "step 1 of 2  \u00B7  you are the giant")}\n\n");
             sb.Append($"{Label("GOAL")}Free the materials for the islands\n");
             sb.Append($"{Label("HOW")}Punch each asteroid 3 times:\n");
             sb.Append($"{Label("")}{C(RockC, "rock")}  \u2192  {C(IceC, "ice")}  \u2192  {C(CrystalC, "crystal")}\n");
@@ -71,7 +71,7 @@ namespace SpaceBetweenUs
                 System.Array.Sort(_islands, (x, y) => string.CompareOrdinal(x.name, y.name));
             }
             var sb = new System.Text.StringBuilder();
-            sb.Append($"{Big}<b>{C(Gold, "BUILDER")}</b></size>   {C(Grey, "step 2 of 2  \u00B7  you are small again")}\n\n");
+            sb.Append($"{Big}<b>{C(Gold, "VS2  BUILDER")}</b></size>   {C(Grey, "step 2 of 2  \u00B7  you are small again")}\n\n");
             sb.Append($"{Label("GOAL")}Bring the 3 islands to life\n");
             sb.Append($"{Label("HOW")}Give each island, in this order:\n");
             sb.Append($"{Label("")}1  {C(RockC, "Rock")}  \u2192  gold ring  (ground)\n");
@@ -102,9 +102,11 @@ namespace SpaceBetweenUs
                 _ => $"{Big}<b>Were we ever truly separate?</b></size>"
             };
             bool sizing = switcher != null && switcher.IsSwitching && switcher.xrOrigin;
-            if (sizing)
+            if (sizing && switcher.cardTransition)
+                body = "";   // the black transition card says it all
+            else if (sizing)
             {
-                // while the size changes: show it, and tell the player where to look
+                // old in-place grow / shrink: show it, and tell the player where to look
                 int x = Mathf.RoundToInt(switcher.xrOrigin.localScale.x);
                 body = destroyerNow
                     ? $"{Big}<b>{C(Blue, $"GROWING  x{x}")}</b></size>\n\nYou rise up to the asteroids.\nLook down: the islands stay at your feet."

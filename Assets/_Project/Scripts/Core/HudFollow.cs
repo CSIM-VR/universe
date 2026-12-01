@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// Comfortable VR hint panel. Instead of being glued to the head (which makes it jitter with every tiny head
@@ -9,6 +9,8 @@ namespace SpaceBetweenUs
     /// than <see cref="deadZone"/> degrees. It is also drawn on top, so hands, fragments and particles passing in
     /// front no longer cut it in and out.
     /// Put it on a world-space canvas that starts as a child of the head (its local position = where it rests).
+    /// With <see cref="pinTopLeft"/> on (the default) it skips all that and stays fixed in the top-left of the view
+    /// instead, so the text never drifts or glides around.
     /// </summary>
     public class HudFollow : MonoBehaviour
     {
@@ -20,6 +22,14 @@ namespace SpaceBetweenUs
         [Tooltip("If the panel stays more than this many degrees off-centre for settleDelay seconds, it recentres.")]
         public float settleAngle = 10f;
         public float settleDelay = 1.2f;
+
+        [Header("Pinned to the top-left of the view")]
+        [Tooltip("Keep the hints fixed in the top-left corner of the view (head-locked) instead of floating in front.")]
+        public bool pinTopLeft = true;
+        [Tooltip("Where the top-left corner of the text sits: degrees left of / above the centre of the view.")]
+        public float cornerLeft = 30f, cornerUp = 18f;
+        [Tooltip("Text size when pinned (1 = the size used in front of the player).")]
+        public float pinnedScale = 0.8f;
 
         Vector3 _offset;      // resting position in head space (at rig scale 1)
         Vector3 _scale;       // panel scale at rig scale 1
@@ -47,11 +57,33 @@ namespace SpaceBetweenUs
         void Start()
         {
             if (!head) { enabled = false; return; }
+            if (drawOnTop) DrawOnTop();
+            if (pinTopLeft) { Pin(); return; }
             transform.SetParent(null, true);
             _lastHead = head.position;
             _lastRig = 1f;
             Snap();
-            if (drawOnTop) DrawOnTop();
+        }
+
+        /// <summary>
+        /// Head-locked in the top-left of the view: stays a child of the head (so it also grows with the giant
+        /// Destroyer rig) and the text hangs down and to the right from that corner, left-aligned.
+        /// </summary>
+        void Pin()
+        {
+            enabled = false;   // nothing to update every frame: the head carries it
+            if (transform.parent != head) transform.SetParent(head, false);
+            var rot = Quaternion.Euler(-cornerUp, -cornerLeft, 0f);
+            float dist = _offset.z > 0.05f ? _offset.z : 0.8f;
+            transform.localRotation = rot;
+            transform.localPosition = rot * new Vector3(0f, 0f, dist);
+            transform.localScale *= pinnedScale;
+            foreach (var t in GetComponentsInChildren<TextMesh>(true))
+            {
+                t.anchor = TextAnchor.UpperLeft;
+                t.alignment = TextAlignment.Left;
+                t.transform.localPosition = new Vector3(0f, 0f, t.transform.localPosition.z);
+            }
         }
 
         void OnEnable() { if (head && transform.parent == null) Snap(); }

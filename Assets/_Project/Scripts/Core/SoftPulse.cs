@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>Slowly breathes a renderer's colour (used by the soft slot halos). No material instances are created.</summary>
     [RequireComponent(typeof(Renderer))]

@@ -2,7 +2,7 @@
 // Mesh made by PrototypeArtSwap: uv.x = across (0..1), uv.y = metres along the flow, uv2.x = 0..1 along the
 // whole path (for _Fill, how far the water has run), vertex colour r = waterfall amount, a = opacity.
 // Transparent, URP, single-pass stereo ready (Quest).
-Shader "SpaceBetweenUs/FlowingWater"
+Shader "Stardust/FlowingWater"
 {
     Properties
     {

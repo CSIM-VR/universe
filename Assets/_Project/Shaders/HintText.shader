@@ -1,7 +1,7 @@
 // Hint text drawn with a TextMesh (dynamic font atlas = alpha only) on top of everything.
 // Replaces the world-space Canvas text, which flickered in the headset / XR Simulator.
 // URP, single-pass stereo ready (Quest).
-Shader "SpaceBetweenUs/HintText"
+Shader "Stardust/HintText"
 {
     Properties
     {

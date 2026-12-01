@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// The stream + waterfall only runs once the island's lake is full: watches the lake's scale

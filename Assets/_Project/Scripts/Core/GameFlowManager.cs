@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 
-namespace SpaceBetweenUs
+namespace Stardust
 {
     /// <summary>
     /// The three-step flow. The central artifact (or A / B / X / Y) only switches when the current step's goal is done.
@@ -50,7 +50,11 @@ namespace SpaceBetweenUs
             Step = step;
             GoalDone = false;
             if (onStepStarted != null && step < onStepStarted.Length) onStepStarted[step]?.Invoke();
-            if (step == RevealStep) onReveal?.Invoke();
+            if (step == RevealStep)
+            {
+                if (switcher) switcher.ShowBothWorlds();   // only matters if hideOtherWorld is on
+                onReveal?.Invoke();
+            }
             Debug.Log($"[Flow] Step {step} started");
         }
 
