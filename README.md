@@ -87,3 +87,25 @@ How the parts work together:
 6. When `GameFlowManager` has counted 3 alive islands it starts step 3, and `RevealThreads` draws the threads of light.
 
 Added at runtime (not in the scene): `GlowDeer` (the deer), `RoleEcho` (the glowing copy of the hands you left), `RestartButton` (hold MENU), `ControllerAnchorFallback` (keeps the hands on the controllers). Without a headset, `DesktopRigSimulator` on the XR Rig lets you play with mouse and keyboard.
+
+## Assets
+
+```
+Assets
+├─ _Project                  everything we made
+│  ├─ Scenes                 Universe.unity
+│  ├─ Scripts                Core (flow, switch, input, hints, sound), Destroyer, Builder
+│  ├─ Prefabs                Asteroid, Island, Fragment_Rock / Ice / Crystal
+│  ├─ Materials              our materials, Skybox (nebula sky)
+│  ├─ Shaders                hands of light, light threads, water, stream, stars, wings, hint text
+│  ├─ Audio                  ambience and sound effects (.wav)
+│  ├─ Art/Stream             stream and waterfall meshes
+│  └─ Editor                 Quest build settings (controllers only, compileSdk fix)
+├─ 3D_Game_Assets_Flora      grass, flowers, ferns, reeds, bushes, mushrooms, trees, stones
+├─ Asteroids pack            asteroid models and textures
+├─ Mid Moon Studio           floating island model
+├─ Floreswa                  fish models
+├─ SineVFX                   crystal model
+├─ Nebula Skyboxes           nebula sky texture
+└─ Oculus, XR, Plugins, Resources, Settings    Meta XR / OpenXR / URP settings
+```
