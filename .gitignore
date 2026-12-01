@@ -133,3 +133,8 @@ InitTestScene*.unity*
 # crash-recovery scenes
 /[Aa]ssets/_Recovery/
 /[Aa]ssets/_Recovery.meta
+
+# macOS
+.DS_Store
+# Meta Immersive Debugger local settings (has a local IP and token)
+/[Aa]ssets/[Rr]esources/DevAgentSettings.asset*
