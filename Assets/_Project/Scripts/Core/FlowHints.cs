@@ -112,12 +112,12 @@ namespace Stardust
                 string keys;
                 if (simulator != null && simulator.Active)
                     keys = destroyerNow
-                        ? "Right-drag look  \u00B7  Left click punch\nF gentle tap  \u00B7  Tab cube"
-                        : "Right-drag look  \u00B7  WASD/QE move\nSpace pull  \u00B7  Left click grab  \u00B7  R tilt (pour)\nWheel reach  \u00B7  Tab cube";
+                        ? "Right-drag look  \u00B7  Left click punch\nTab cube"
+                        : "Right-drag look  \u00B7  WASD/QE move\nSpace pull  \u00B7  Left click grab  \u00B7  R tilt (pour)\nWheel reach";
                 else
                     keys = destroyerNow
-                        ? "TRIGGER punch  \u00B7  GRIP gentle tap\nA / B switch  \u00B7  hold MENU restart"
-                        : "TRIGGER pull  \u00B7  GRIP grab / let go  \u00B7  tilt to pour\nA / B switch  \u00B7  hold MENU restart";
+                        ? "TRIGGER punch\nA / B switch  \u00B7  hold MENU restart"
+                        : "TRIGGER pull  \u00B7  GRIP grab / let go  \u00B7  tilt to pour\nhold MENU restart";
                 body += $"\n\n{Label("KEYS")}{C(Grey, keys.Replace("\n", "\n" + "      "))}";
             }
             if (body == _last) return;

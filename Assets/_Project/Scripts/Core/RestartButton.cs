@@ -26,7 +26,6 @@ namespace Stardust
         static void AddRuntimeHelpers()
         {
             ControllerAnchorFallback.AddToScene();
-            RoleEcho.AddToScene();
             Critters.AddToIslands();
             GlowDeer.AddToScene();
             FragmentKeeper.AddToScene();
