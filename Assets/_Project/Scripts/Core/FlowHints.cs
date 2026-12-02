@@ -36,6 +36,7 @@ namespace Stardust
         const string Gold = "#FFC94A", Blue = "#5AA0FF", Grey = "#8A8F99";
         const string RockC = "#FFC94A", IceC = "#6FD8FF", CrystalC = "#C08BFF";
         const string Big = "<size=34>";   // replaced by 1.5 x the font size
+        const string Huge = "<size=90>";   // replaced by 1.5 x the font size
 
         Island[] _islands;
 
@@ -93,7 +94,7 @@ namespace Stardust
             {
                 1 => Destroyer(),
                 2 => Builder(),
-                _ => $"{Big}<b>Destroying leaves a mark.\nSo does creating.\nWhat will yours be?</b></size>"
+                _ => $"{Huge}<b>{C(Gold, "Destroying leaves a mark.\nSo does creating.\nWhat will yours be?")}</b></size>"
             };
             bool sizing = switcher != null && switcher.IsSwitching && switcher.xrOrigin;
             if (sizing && switcher.cardTransition)

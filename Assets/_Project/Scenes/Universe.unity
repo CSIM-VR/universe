@@ -303,7 +303,7 @@ MonoBehaviour:
   wingMaterial: {fileID: 2100000, guid: 8add3485e1c4d4942b31066f6aa44822, type: 2}
   butterflies: 3
   dragonflies: 2
-  fishReverse: 0
+  fishFlip: 1
   fishSpeed: 0.9
 --- !u!1 &20753330
 GameObject:
@@ -8908,7 +8908,7 @@ MonoBehaviour:
   wingMaterial: {fileID: 2100000, guid: 8add3485e1c4d4942b31066f6aa44822, type: 2}
   butterflies: 3
   dragonflies: 2
-  fishReverse: 0
+  fishFlip: 1
   fishSpeed: 0.9
 --- !u!1 &928029091
 GameObject:
@@ -10237,6 +10237,13 @@ MonoBehaviour:
   drawOnTop: 1
   settleAngle: 10
   settleDelay: 1.2
+  fixedInWorld: 1
+  placeDelay: 0.6
+  pinTopLeft: 1
+  cornerLeft: 30
+  cornerUp: 18
+  clearMargin: 4
+  pinnedScale: 0.8
 --- !u!223 &1177298668
 Canvas:
   m_ObjectHideFlags: 0
@@ -18221,7 +18228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stardust.SoundDirector
   ambBuilder: {fileID: 8300000, guid: be977cbb2166f40c0aef93dbaa86e960, type: 3}
   ambDestroyer: {fileID: 8300000, guid: 90ef012e089bf46abb5e90673709b8e7, type: 3}
-  ambVolume: 0.35
+  ambVolume: 0.403
   punch: {fileID: 8300000, guid: b469cf5dcd5c34189b78a905b0c62b84, type: 3}
   tap: {fileID: 8300000, guid: 0621edf96b82848408f7571498ed5a37, type: 3}
   violent: {fileID: 8300000, guid: e723f0ddd4ce340efa45b353c6ba3e84, type: 3}
@@ -19663,11 +19670,17 @@ MonoBehaviour:
   destroyerOnly:
   - {fileID: 1198249769}
   - {fileID: 535465763}
-  xrayLayerName: XRay
   fadeOverlay: {fileID: 816916611}
   fadeTime: 0.6
   growTransition: 1
   growTime: 3
+  instantSwitch: 1
+  cardTransition: 1
+  hideOtherWorld: 0
+  destroyerWorldName: Asteroids
+  builderWorldName: Islands
+  cardTime: 2.5
+  introCard: 1
   startRole: 1
   onSwitched:
     m_PersistentCalls:
@@ -19869,7 +19882,7 @@ MonoBehaviour:
   wingMaterial: {fileID: 2100000, guid: 8add3485e1c4d4942b31066f6aa44822, type: 2}
   butterflies: 3
   dragonflies: 2
-  fishReverse: 0
+  fishFlip: 1
   fishSpeed: 0.9
 --- !u!1 &1940723517
 GameObject:
