@@ -10,8 +10,8 @@ namespace Stardust
         public Material wingMaterial;
         public int butterflies = 3;
         public int dragonflies = 2;
-        [Tooltip("Flip if fish swim backwards.")]
-        public bool fishReverse;
+        [Tooltip("Turn the fish models 180° so they swim head first. Untick if they swim backwards.")]
+        public bool fishFlip = true;
         public float fishSpeed = 0.9f;
 
         static readonly Color[] ButterflyColours =
@@ -92,17 +92,16 @@ namespace Stardust
 
         void SwimFish(float t, float dt)
         {
-            float dir = fishReverse ? -1f : 1f;
             foreach (var f in _fish)
             {
                 if (!f.t || !f.t.gameObject.activeInHierarchy) continue;
                 float v = f.speed * (0.75f + 0.25f * Mathf.Sin(t * 0.7f + f.phase));
-                f.a += dir * v * dt;
+                f.a += v * dt;
                 float r = f.r * (1f + 0.18f * Mathf.Sin(t * 0.45f + f.phase * 1.7f));
                 f.t.localPosition = _lake + new Vector3(Mathf.Cos(f.a) * r, f.y - _lake.y + 0.002f * Mathf.Sin(t * 2f + f.phase), Mathf.Sin(f.a) * r);
                 float wiggle = 9f * Mathf.Sin(t * 7f * (0.6f + v) + f.phase);
                 f.t.localRotation = Quaternion.Euler(0f, -(f.a - f.a0) * Mathf.Rad2Deg + wiggle, 0f) * f.rot0
-                                    * (fishReverse ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity);
+                                    * (fishFlip ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity);
             }
         }
 

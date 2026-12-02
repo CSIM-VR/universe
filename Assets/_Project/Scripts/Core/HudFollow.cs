@@ -26,8 +26,8 @@ namespace Stardust
         public bool pinTopLeft = true;
         [Tooltip("Degrees from the view centre.")]
         public float cornerLeft = 30f, cornerUp = 18f;
-        [Tooltip("Destroyer: higher, so the text stays above the asteroids.")]
-        public float destroyerCornerLeft = 40f, destroyerCornerUp = 32f;
+        [Tooltip("Keep the text this many degrees clear of asteroids and islands.")]
+        public float clearMargin = 4f;
         [Tooltip("Text size when pinned.")]
         public float pinnedScale = 0.8f;
 
@@ -108,20 +108,87 @@ namespace Stardust
         {
             var yaw = Quaternion.LookRotation(Vector3.ProjectOnPlane(head.forward, Vector3.up).sqrMagnitude > 1e-4f
                 ? Vector3.ProjectOnPlane(head.forward, Vector3.up) : Vector3.forward, Vector3.up);
-            var sw = FindAnyObjectByType<PerspectiveSwitcher>();
-            bool destroyer = sw && sw.Current == Role.Destroyer;
-            var rot = yaw * Quaternion.Euler(-(destroyer ? destroyerCornerUp : cornerUp), -(destroyer ? destroyerCornerLeft : cornerLeft), 0f);
             float dist = _offset.z > 0.05f ? _offset.z : 0.8f;
+            transform.localScale = _scale * Rig * pinnedScale;
+            FreeSpot(yaw, dist * Rig, out float left, out float up);
+            var rot = yaw * Quaternion.Euler(-up, -left, 0f);
             transform.position = head.position + rot * new Vector3(0f, 0f, dist * Rig);
             transform.rotation = rot;
-            transform.localScale = _scale * Rig * pinnedScale;
         }
 
-        void LeftAlign()
+        // closest spot to (cornerLeft, cornerUp) where the text covers no asteroid or island
+        void FreeSpot(Quaternion yaw, float dist, out float left, out float up)
+        {
+            left = cornerLeft;
+            up = cornerUp;
+            var inv = Quaternion.Inverse(yaw);
+
+            // text size in degrees (the text grows right and down from its top-left corner)
+            float w = 40f, h = 18f;
+            var tm = GetComponentInChildren<TextMesh>();
+            var mr = tm ? tm.GetComponent<Renderer>() : null;
+            if (mr)
+            {
+                // measured with the panel facing forward; the steps add a line or two, so leave room
+                var lb = mr.localBounds;
+                Vector3 size = Vector3.Scale(lb.size, mr.transform.lossyScale);
+                if (size.x > 1e-4f) w = 2f * Mathf.Atan(size.x * 0.55f / dist) * Mathf.Rad2Deg;
+                if (size.y > 1e-4f) h = 2f * Mathf.Atan(size.y * 0.75f / dist) * Mathf.Rad2Deg;
+            }
+
+            // things to keep clear, as circles in (yaw, pitch) degrees
+            var circles = new System.Collections.Generic.List<Vector3>();
+            void Add(Vector3 centre, float radius)
+            {
+                Vector3 d = inv * (centre - head.position);
+                float r = d.magnitude;
+                if (r < 1e-3f) return;
+                float az = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+                if (Mathf.Abs(az) > 110f) return;   // behind the player
+                float el = Mathf.Atan2(d.y, new Vector2(d.x, d.z).magnitude) * Mathf.Rad2Deg;
+                float half = r <= radius ? 90f : Mathf.Asin(radius / r) * Mathf.Rad2Deg;
+                circles.Add(new Vector3(az, el, half + clearMargin));
+            }
+            foreach (var a in FindObjectsByType<Asteroid>(FindObjectsSortMode.None))
+            {
+                var col = a.GetComponent<SphereCollider>();
+                Add(a.transform.position, col ? col.radius * a.transform.lossyScale.x : 0f);
+            }
+            foreach (var isl in FindObjectsByType<Island>(FindObjectsSortMode.None))
+            {
+                var rs = isl.GetComponentsInChildren<Renderer>();
+                if (rs.Length == 0) continue;
+                var b = rs[0].bounds;
+                foreach (var r in rs) if (r.enabled && r.gameObject.activeInHierarchy) b.Encapsulate(r.bounds);
+                Add(b.center, b.extents.magnitude * 0.8f);
+            }
+
+            bool Free(float l, float u)
+            {
+                float x0 = -l, x1 = -l + w, y0 = u - h, y1 = u;
+                foreach (var c in circles)
+                {
+                    float dx = c.x - Mathf.Clamp(c.x, x0, x1), dy = c.y - Mathf.Clamp(c.y, y0, y1);
+                    if (dx * dx + dy * dy < c.z * c.z) return false;
+                }
+                return true;
+            }
+
+            float best = float.MaxValue;
+            for (float l = 10f; l <= 85f; l += 5f)
+                for (float u = 45f; u >= -5f; u -= 5f)
+                {
+                    if (!Free(l, u)) continue;
+                    float cost = Mathf.Abs(l - cornerLeft) + 1.5f * Mathf.Abs(u - cornerUp);
+                    if (cost < best) { best = cost; left = l; up = u; }
+                }
+        }
+
+        void LeftAlign(TextAnchor anchor = TextAnchor.UpperLeft)
         {
             foreach (var t in GetComponentsInChildren<TextMesh>(true))
             {
-                t.anchor = TextAnchor.UpperLeft;
+                t.anchor = anchor;
                 t.alignment = TextAlignment.Left;
                 t.transform.localPosition = new Vector3(0f, 0f, t.transform.localPosition.z);
             }

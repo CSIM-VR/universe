@@ -108,7 +108,7 @@ namespace Stardust
             else if (!flow.Revealed)
             {
                 if (flow.GoalDone)
-                    body += $"\n\n<b>{C(Gold, "\u25BA  NEXT   Press A / B to become the Builder")}</b>\n{Label("")}{C(Gold, "(or touch the gold cube)")}";
+                    body += $"\n\n<b>{C(Gold, "\u25BA  NEXT   Press A / B to become the Builder")}</b>\n{Label("")}{C(Gold, "(or grab the gold cube)")}";
                 string keys;
                 if (simulator != null && simulator.Active)
                     keys = destroyerNow

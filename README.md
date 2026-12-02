@@ -17,7 +17,7 @@ Both VSs are in the same VE, just at a different size: the giant looks down at t
 
 ## Flow
 
-1. Destroyer: punch each of the 3 asteroids 3 times (rock, then ice, then crystal). That gives 9 pieces, exactly enough for the 3 islands. Then press A / B / X / Y or touch the gold cube to become the Builder. There is no way back.
+1. Destroyer: punch each of the 3 asteroids 3 times (rock, then ice, then crystal). That gives 9 pieces, exactly enough for the 3 islands. Then press A / B / X / Y or grab the gold cube to become the Builder. There is no way back.
 2. Builder: the 3 islands are around you (left, front, right), each with its rock, ice and crystal floating above it. Put the rock in the gold ring, pour the ice into the blue ring, hold the crystal still in the violet ring.
 3. Reveal: starts by itself when all 3 islands are alive. Threads of light connect each island to its asteroid, and the closing line appears: "Destroying leaves a mark. So does creating. What will yours be?"
 
@@ -30,7 +30,7 @@ What grows:
 
 ## Usability and interfaces
 
-Controls: trigger = pull / punch, grip = grab, A / B / X / Y or touch the gold cube = switch to VS2 (once), hold MENU for 2 s = restart.
+Controls: trigger = pull / punch, grip = grab, A / B / X / Y or grab the gold cube (grip) = switch to VS2 (once), hold MENU for 2 s = restart.
 
 How the interface helps each role:
 
@@ -63,7 +63,7 @@ Universe
 │  ├─ LeftHandAnchor / RightHandAnchor
 │  │  ├─ DestroyerHand  HandVelocityTracker, DestroyerButtonAssist, HandPose (blue)
 │  │  └─ BuilderHand    HandVelocityTracker, FragmentAttractor, FragmentGrabber, HandPose (gold)
-│  └─ CentralArtifact   the gold cube, touch to switch
+│  └─ CentralArtifact   the gold cube, grab to switch (VS1 only, gone after the switch)
 ├─ Asteroids
 │  └─ Asteroid_1..3     Asteroid: Shell / Inside / Core / Broken, one shown at a time
 ├─ Islands
@@ -81,7 +81,7 @@ How the parts work together:
 
 1. The game starts in step 1. `PerspectiveSwitcher` (on GameSystems) scales the XR Rig to x20 and turns on the DestroyerHands, so the asteroids are within reach and the islands are far below.
 2. A DestroyerHand hits an Asteroid. `HandVelocityTracker` gives the speed in real m/s, so the x20 scale doesn't matter. A fast hit opens the next layer and spawns a rock, ice or crystal fragment, which drifts to a spot above its island (Asteroid_1 goes to Island_1, and so on).
-3. After the third layer the Asteroid sends `onOpened`. When `GameFlowManager` has counted 3, the switch is unlocked. Pressing A / B / X / Y (`SwitchButton`) or touching the CentralArtifact asks for it.
+3. After the third layer the Asteroid sends `onOpened`. When `GameFlowManager` has counted 3, the switch is unlocked. Pressing A / B / X / Y (`SwitchButton`) or grabbing the CentralArtifact (grip while the hand is inside it) asks for it.
 4. `PerspectiveSwitcher` scales the rig back to x1, moves it to the Builder's spot and swaps to the BuilderHands, all at once. It is the same scene, nothing is loaded or copied, which is why both VSs share one VE.
 5. The BuilderHands pull fragments with the trigger and grab them with the grip. Each IslandSlot accepts one material. The Island turns on the matching part of Life (`LifeGrowth`), and when all three slots are filled it sends `onAlive`.
 6. When `GameFlowManager` has counted 3 alive islands it starts step 3, and `RevealThreads` draws the threads of light.
