@@ -93,7 +93,7 @@ namespace Stardust
             {
                 1 => Destroyer(),
                 2 => Builder(),
-                _ => $"{Big}<b>Were we ever truly separate?</b></size>"
+                _ => $"{Big}<b>Destroying leaves a mark.\nSo does creating.\nWhat will yours be?</b></size>"
             };
             bool sizing = switcher != null && switcher.IsSwitching && switcher.xrOrigin;
             if (sizing && switcher.cardTransition)

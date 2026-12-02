@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace Stardust
 {
-    // keeps the hints in view (top-left)
+    // hint panel: fixed in the world (default), pinned to the view, or following the head
     public class HudFollow : MonoBehaviour
     {
         public Transform head;
@@ -15,11 +15,19 @@ namespace Stardust
         public float settleAngle = 10f;
         public float settleDelay = 1.2f;
 
+        [Header("Fixed in the world")]
+        [Tooltip("Place the hints once, up and to the left of where the player looks, and leave them there. Placed again after a role switch.")]
+        public bool fixedInWorld = true;
+        [Tooltip("Seconds after start (or after a switch) before the panel is placed.")]
+        public float placeDelay = 0.6f;
+
         [Header("Top-left")]
-        [Tooltip("Pin the hints to the top-left of the view.")]
+        [Tooltip("Pin the hints to the top-left of the view (used when fixedInWorld is off).")]
         public bool pinTopLeft = true;
         [Tooltip("Degrees from the view centre.")]
         public float cornerLeft = 30f, cornerUp = 18f;
+        [Tooltip("Destroyer: higher, so the text stays above the asteroids.")]
+        public float destroyerCornerLeft = 40f, destroyerCornerUp = 32f;
         [Tooltip("Text size when pinned.")]
         public float pinnedScale = 0.8f;
 
@@ -48,6 +56,7 @@ namespace Stardust
         {
             if (!head) { enabled = false; return; }
             if (drawOnTop) DrawOnTop();
+            if (fixedInWorld) { StartCoroutine(KeepFixed()); return; }
             if (pinTopLeft) { Pin(); return; }
             transform.SetParent(null, true);
             _lastHead = head.position;
@@ -64,6 +73,52 @@ namespace Stardust
             transform.localRotation = rot;
             transform.localPosition = rot * new Vector3(0f, 0f, dist);
             transform.localScale *= pinnedScale;
+            LeftAlign();
+        }
+
+        // place once, then again whenever the rig is rescaled or moved (role switch)
+        System.Collections.IEnumerator KeepFixed()
+        {
+            LeftAlign();
+            transform.SetParent(null, true);
+            yield return new WaitForSeconds(placeDelay);
+            PlaceFixed();
+            float rig = Rig;
+            Transform root = head.root;
+            Vector3 rootPos = root.position;
+            while (true)
+            {
+                yield return null;
+                if (Mathf.Abs(Rig - rig) < 0.01f && (root.position - rootPos).sqrMagnitude < 0.01f) continue;
+                transform.localScale = Vector3.zero;   // hidden until placed again
+                // wait until the switch has settled
+                do
+                {
+                    rig = Rig;
+                    rootPos = root.position;
+                    yield return new WaitForSeconds(0.15f);
+                } while (Mathf.Abs(Rig - rig) > 0.001f || (root.position - rootPos).sqrMagnitude > 1e-4f);
+                PlaceFixed();
+                rig = Rig;
+                rootPos = root.position;
+            }
+        }
+
+        void PlaceFixed()
+        {
+            var yaw = Quaternion.LookRotation(Vector3.ProjectOnPlane(head.forward, Vector3.up).sqrMagnitude > 1e-4f
+                ? Vector3.ProjectOnPlane(head.forward, Vector3.up) : Vector3.forward, Vector3.up);
+            var sw = FindAnyObjectByType<PerspectiveSwitcher>();
+            bool destroyer = sw && sw.Current == Role.Destroyer;
+            var rot = yaw * Quaternion.Euler(-(destroyer ? destroyerCornerUp : cornerUp), -(destroyer ? destroyerCornerLeft : cornerLeft), 0f);
+            float dist = _offset.z > 0.05f ? _offset.z : 0.8f;
+            transform.position = head.position + rot * new Vector3(0f, 0f, dist * Rig);
+            transform.rotation = rot;
+            transform.localScale = _scale * Rig * pinnedScale;
+        }
+
+        void LeftAlign()
+        {
             foreach (var t in GetComponentsInChildren<TextMesh>(true))
             {
                 t.anchor = TextAnchor.UpperLeft;
@@ -72,7 +127,7 @@ namespace Stardust
             }
         }
 
-        void OnEnable() { if (head && transform.parent == null) Snap(); }
+        void OnEnable() { if (head && transform.parent == null && !fixedInWorld) Snap(); }
 
         Vector3 Target()
         {
@@ -99,7 +154,7 @@ namespace Stardust
 
         void LateUpdate()
         {
-            if (!head) return;
+            if (!head || fixedInWorld) return;
             // rig moved or rescaled: snap
             float rig = Rig;
             if (Mathf.Abs(rig - _lastRig) > 0.01f || (head.position - _lastHead).magnitude > 0.5f * rig)

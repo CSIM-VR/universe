@@ -31,6 +31,8 @@ namespace Stardust
         public float growTime = 3f;
 
         [Header("Transition")]
+        [Tooltip("Switch instantly: no fade, no title cards. Overrides the options below.")]
+        public bool instantSwitch = true;
         [Tooltip("Fade with a title card (off: grow / shrink).")]
         public bool cardTransition = true;
         [Tooltip("Hide the other role's world until the reveal.")]
@@ -62,7 +64,7 @@ namespace Stardust
         void Start()
         {
             Apply(startRole);
-            if (cardTransition && introCard) StartCoroutine(Intro());
+            if (!instantSwitch && cardTransition && introCard) StartCoroutine(Intro());
             if (!hideOtherWorld) return;
             var d = GameObject.Find(destroyerWorldName);
             var b = GameObject.Find(builderWorldName);
@@ -126,7 +128,13 @@ namespace Stardust
         {
             IsSwitching = true;
             BeforeSwitch?.Invoke(Current);
-            if (cardTransition || !growTransition || !xrOrigin)
+            if (instantSwitch)
+            {
+                Apply(next);
+                if (hideOtherWorld) ShowWorldOf(next);
+                yield return null;   // one frame, so the switch sound still plays
+            }
+            else if (cardTransition || !growTransition || !xrOrigin)
             {
                 yield return Fade(0f, 1f);
                 Apply(next);                        // while black
