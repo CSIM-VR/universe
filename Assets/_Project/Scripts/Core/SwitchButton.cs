@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Stardust
 {
-    // A/B/X/Y = touch the cube
+    // A/B/X/Y = switch role
     public class SwitchButton : MonoBehaviour
     {
         public GameFlowManager flow;

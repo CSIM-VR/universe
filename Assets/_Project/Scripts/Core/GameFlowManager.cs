@@ -4,7 +4,7 @@ using UnityEngine.Serialization;
 
 namespace Stardust
 {
-    // flow: 1 Destroyer -> 2 Builder -> 3 Reveal
+    // flow: 0 Builder (bare islands) -> 1 Destroyer -> 2 Builder -> 3 Reveal
     public class GameFlowManager : MonoBehaviour
     {
         public const int RevealStep = 3;
@@ -27,9 +27,12 @@ namespace Stardust
         public int IslandsAlive => _alive;
         public bool Revealed => Step >= RevealStep;
 
-        void Start() => StartStep(1);
+        void Start()
+        {
+            if (switcher && switcher.startRole == Role.Builder) { StartStep(0); GoalDone = true; }
+            else StartStep(1);
+        }
 
-        // cube or A/B/X/Y
         public void RequestSwitch()
         {
             if (!GoalDone || Step >= 2) { Debug.Log($"[Flow] Switch refused: step {Step}, goal done = {GoalDone}"); return; }

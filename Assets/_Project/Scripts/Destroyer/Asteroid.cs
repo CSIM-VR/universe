@@ -39,6 +39,17 @@ namespace Stardust
         public Transform[] violentTargets;
         public float violentFragmentSpeed = 12f;
 
+        [Header("Destruction")]
+        [Tooltip("Tint the asteroid dull grey.")]
+        public bool dullLook = true;
+        [Range(0f, 1f)] public float greyness = 0.75f;
+        [Range(0f, 1f)] public float brightness = 0.45f;
+        public int debrisPerHit = 28;
+        [Tooltip("Metres.")]
+        public float shakeAmount = 0.35f;
+        [Tooltip("Scale kept after each layer.")]
+        public float shrinkPerLayer = 0.85f;
+
         public UnityEvent onOpened;          // all layers released
         public UnityEvent<int> onLayerOpened = new();   // layer 0 / 1 / 2
         public UnityEvent onViolentBreak;    // careful mode failed
@@ -53,11 +64,15 @@ namespace Stardust
         float _lastHit;
 
         Island _island;
+        ParticleSystem _debris;
+        Vector3 _home, _scaleGoal;
+        Coroutine _hitFx;
 
         void Start()
         {
             ShowLayer(0);
             if (floatAboveIsland) _island = MatchingIsland();
+            if (dullLook) Dull();
         }
 
         // asteroid i -> island i
@@ -151,6 +166,7 @@ namespace Stardust
         void OpenNextLayer(float speed, Vector3 dir)
         {
             Release(LayerMaterial(_layer), speed * fragmentSpeedPerHandSpeed, dir);
+            Smash(_layer);
             onLayerOpened?.Invoke(_layer);
             _layer++;
             ShowLayer(_layer);
@@ -188,12 +204,131 @@ namespace Stardust
                     var target = violentTargets[Random.Range(0, violentTargets.Length)];
                     if (target) d = (target.position - f.transform.position).normalized;
                     f.Launch(d * speed, islandsDriftTarget);
+                    FragmentLink.Attach(f, transform);
                     continue;
                 }
                 Vector3 v = (d + Random.insideUnitSphere * 0.6f).normalized * speed;
                 if (_island) _island.SendToHover(f, v);
                 else f.Launch(v, islandsDriftTarget);
+                FragmentLink.Attach(f, transform);
             }
+        }
+
+        // each punch: rock chunks, a shake, a bit smaller
+
+        void Smash(int layer)
+        {
+            var visual = layer == 0 ? shellVisual : layer == 1 ? insideVisual : coreVisual;
+            Debris(visual);
+            if (_hitFx != null) { StopCoroutine(_hitFx); transform.position = _home; }
+            else _home = transform.position;
+            if (_scaleGoal == Vector3.zero) _scaleGoal = transform.localScale;
+            _scaleGoal *= shrinkPerLayer;
+            _hitFx = StartCoroutine(ShakeAndShrink());
+        }
+
+        System.Collections.IEnumerator ShakeAndShrink()
+        {
+            Vector3 s0 = transform.localScale, s1 = _scaleGoal;
+            const float time = 0.5f;
+            for (float t = 0f; t < time; t += Time.deltaTime)
+            {
+                float k = t / time;
+                transform.position = _home + Random.insideUnitSphere * shakeAmount * (1f - k);
+                transform.localScale = Vector3.Lerp(s0, s1, Mathf.SmoothStep(0f, 1f, k));
+                yield return null;
+            }
+            transform.position = _home;
+            transform.localScale = s1;
+            _hitFx = null;
+        }
+
+        void Debris(GameObject visual)
+        {
+            if (debrisPerHit <= 0) return;
+            // use the smallest piece of this layer as the chunk
+            if (!visual) return;
+            MeshFilter mf = null;
+            float best = float.MaxValue;
+            foreach (var f in visual.GetComponentsInChildren<MeshFilter>())
+            {
+                float b = f.sharedMesh ? f.sharedMesh.bounds.size.sqrMagnitude * f.transform.lossyScale.sqrMagnitude : float.MaxValue;
+                if (b < best && f.TryGetComponent<MeshRenderer>(out _)) { best = b; mf = f; }
+            }
+            if (!mf) return;
+            if (!_debris) _debris = MakeDebris();
+            var pr = _debris.GetComponent<ParticleSystemRenderer>();
+            pr.mesh = mf.sharedMesh;
+            pr.sharedMaterial = mf.GetComponent<MeshRenderer>().sharedMaterial;
+            float meshSize = Mathf.Max(0.01f, mf.sharedMesh.bounds.size.magnitude);
+            var main = _debris.main;
+            main.startSize = new ParticleSystem.MinMaxCurve(0.25f / meshSize, 0.9f / meshSize);
+            _debris.transform.position = transform.position;
+            _debris.Emit(debrisPerHit);
+        }
+
+        ParticleSystem MakeDebris()
+        {
+            var go = new GameObject("Debris");
+            var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = ps.main;
+            main.playOnAwake = false;
+            main.loop = false;
+            main.maxParticles = 300;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.scalingMode = ParticleSystemScalingMode.Shape;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(1.5f, 3.5f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(3f, 10f);
+            main.startRotation3D = true;
+            main.startRotationX = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.startRotationY = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.startRotationZ = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            var em = ps.emission;
+            em.enabled = false;
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Sphere;
+            shape.radius = 0.5f * transform.lossyScale.x;
+            var rot = ps.rotationOverLifetime;
+            rot.enabled = true;
+            rot.separateAxes = true;
+            rot.x = new ParticleSystem.MinMaxCurve(-3f, 3f);
+            rot.y = new ParticleSystem.MinMaxCurve(-3f, 3f);
+            rot.z = new ParticleSystem.MinMaxCurve(-3f, 3f);
+            var size = ps.sizeOverLifetime;
+            size.enabled = true;
+            size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(0.7f, 0.8f), new Keyframe(1f, 0f)));
+            var drag = ps.limitVelocityOverLifetime;
+            drag.enabled = true;
+            drag.drag = 0.6f;
+            var pr = go.GetComponent<ParticleSystemRenderer>();
+            pr.renderMode = ParticleSystemRenderMode.Mesh;
+            pr.alignment = ParticleSystemRenderSpace.Local;
+            pr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            pr.receiveShadows = false;
+            return ps;
+        }
+
+        static readonly int BaseColor = Shader.PropertyToID("_BaseColor"), ColorId = Shader.PropertyToID("_Color"),
+            Emission = Shader.PropertyToID("_EmissionColor");
+
+        void Dull()
+        {
+            foreach (var r in GetComponentsInChildren<MeshRenderer>(true))
+                foreach (var m in r.materials)
+                {
+                    if (m.HasProperty(BaseColor)) m.SetColor(BaseColor, Dim(m.GetColor(BaseColor)));
+                    else if (m.HasProperty(ColorId)) m.SetColor(ColorId, Dim(m.GetColor(ColorId)));
+                    if (m.HasProperty(Emission)) m.SetColor(Emission, m.GetColor(Emission) * 0.15f);
+                }
+        }
+
+        Color Dim(Color c)
+        {
+            float g = c.grayscale;
+            var d = Color.Lerp(c, new Color(g, g, g), greyness) * brightness;
+            d.a = c.a;
+            return d;
         }
 
         static MaterialType LayerMaterial(int layer) =>

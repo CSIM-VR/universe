@@ -11,6 +11,16 @@ namespace Stardust
         public AudioClip ambDestroyer;
         [Range(0f, 1f)] public float ambVolume = 0.35f;
 
+        [Header("Ambience character")]
+        [Range(0.5f, 1.5f)] public float destroyerPitch = 0.8f;
+        [Range(0.5f, 1.5f)] public float builderPitch = 1.1f;
+        [Tooltip("Hz, lower = more muffled.")]
+        public float destroyerLowPass = 600f;
+        [Tooltip("Hz, higher = lighter.")]
+        public float builderHighPass = 180f;
+        [Range(0f, 3f)] public float destroyerGain = 1.6f;
+        [Range(0f, 3f)] public float builderGain = 1.4f;
+
         [Header("Destroyer")]
         public AudioClip punch;
         public AudioClip tap;
@@ -36,6 +46,8 @@ namespace Stardust
         static SoundDirector _instance;
         readonly List<AudioSource> _pool = new();
         AudioSource _ambA, _ambB, _pour;
+        AudioLowPassFilter _ambLow;
+        AudioHighPassFilter _ambHigh;
         readonly Dictionary<FragmentAttractor, AudioSource> _attract = new();
         readonly Dictionary<FragmentGrabber, MaterialFragment> _held = new();
 
@@ -50,8 +62,19 @@ namespace Stardust
             _instance = this;
             _ambA = MakeSource("Amb_Builder", ambBuilder, true, 0f);
             _ambB = MakeSource("Amb_Destroyer", ambDestroyer, true, 0f);
+            _ambHigh = _ambA.gameObject.AddComponent<AudioHighPassFilter>();
+            _ambLow = _ambB.gameObject.AddComponent<AudioLowPassFilter>();
+            ApplyAmbienceCharacter();
             _pour = MakeSource("Pour", pourLoop, true, 0.8f);
             for (int i = 0; i < 12; i++) _pool.Add(MakeSource($"Sfx_{i}", null, false, 0.85f));
+        }
+
+        void ApplyAmbienceCharacter()
+        {
+            _ambA.pitch = builderPitch;
+            _ambB.pitch = destroyerPitch;
+            if (_ambHigh) _ambHigh.cutoffFrequency = builderHighPass;
+            if (_ambLow) _ambLow.cutoffFrequency = destroyerLowPass;
         }
 
         AudioSource MakeSource(string name, AudioClip clip, bool loop, float spatial)
@@ -118,8 +141,9 @@ namespace Stardust
             float dt = Time.deltaTime;
             bool destroyer = _switcher && _switcher.Current == Role.Destroyer;
             float amb = _revealed ? ambVolume * 0.4f : ambVolume;
-            _ambA.volume = Mathf.MoveTowards(_ambA.volume, destroyer ? 0f : amb, dt * 0.5f);
-            _ambB.volume = Mathf.MoveTowards(_ambB.volume, destroyer ? amb : 0f, dt * 0.5f);
+            ApplyAmbienceCharacter();
+            _ambA.volume = Mathf.MoveTowards(_ambA.volume, destroyer ? 0f : Mathf.Min(1f, amb * builderGain), dt * 0.5f);
+            _ambB.volume = Mathf.MoveTowards(_ambB.volume, destroyer ? Mathf.Min(1f, amb * destroyerGain) : 0f, dt * 0.5f);
 
             if (_switcher)
             {

@@ -10,7 +10,7 @@ namespace Stardust
         public Material wingMaterial;
         public int butterflies = 3;
         public int dragonflies = 2;
-        [Tooltip("Turn the fish models 180° so they swim head first. Untick if they swim backwards.")]
+        [Tooltip("Turn the fish 180° so they swim head first.")]
         public bool fishFlip = true;
         public float fishSpeed = 0.9f;
 

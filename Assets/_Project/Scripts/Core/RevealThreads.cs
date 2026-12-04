@@ -19,8 +19,7 @@ namespace Stardust
         public GameObject[] enableOnReveal;   // e.g. the glowing deer
 
         [Header("Stillness")]
-        [Tooltip("At the reveal everything stops: loose fragments freeze where they are and the asteroids stay put, " +
-                 "so only the threads of light move.")]
+        [Tooltip("Freeze loose fragments at the reveal.")]
         public bool freezeFragments = true;
 
         [Header("Move asteroids at the reveal")]

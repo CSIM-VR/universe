@@ -14,7 +14,6 @@ namespace Stardust
         public Transform leftHand;      // LeftHandAnchor
         public Transform rightHand;     // RightHandAnchor
         public PerspectiveSwitcher switcher;
-        public CentralArtifact artifact;
 
         [Header("Feel")]
         public float eyeHeight = 1.6f;
@@ -34,7 +33,6 @@ namespace Stardust
 
         float _yaw, _pitch;
         float _thrustT = -1f, _thrustDuration;
-        float _touchUntil;
         bool _grip, _trigger, _tilt;
 
         void Awake()
@@ -74,7 +72,6 @@ namespace Stardust
         public void SetGrip(bool on) => _grip = on;
         public void SetTrigger(bool on) => _trigger = on;
         public void SetTilt(bool on) => _tilt = on;
-        public void TouchArtifact() => _touchUntil = Time.time + 0.25f;
 
 
         void Update()
@@ -131,7 +128,7 @@ namespace Stardust
             if (kb != null)
             {
                 if (kb.fKey.wasPressedThisFrame && IsDestroyer) Punch(true);
-                if (kb.tabKey.wasPressedThisFrame) TouchArtifact();
+                if (kb.tabKey.wasPressedThisFrame) FindAnyObjectByType<GameFlowManager>()?.RequestSwitch();
                 if (kb.spaceKey.wasPressedThisFrame) _trigger = true;
                 if (kb.spaceKey.wasReleasedThisFrame) _trigger = false;
                 if (kb.rKey.wasPressedThisFrame) _tilt = true;
@@ -174,7 +171,6 @@ namespace Stardust
             if (rightHand)
             {
                 if (RightHandOverride.HasValue) rightHand.position = RightHandOverride.Value;
-                else if (Time.time < _touchUntil && artifact) rightHand.position = artifact.transform.position;
                 else rightHand.position = head.TransformPoint(handOffset + Vector3.forward * reach);
 
                 Quaternion yawOnly = head.parent.rotation * Quaternion.Euler(0f, _yaw, 0f);

@@ -16,13 +16,13 @@ namespace Stardust
         public float settleDelay = 1.2f;
 
         [Header("Fixed in the world")]
-        [Tooltip("Place the hints once, up and to the left of where the player looks, and leave them there. Placed again after a role switch.")]
+        [Tooltip("Place the hints once in the world, again after each switch.")]
         public bool fixedInWorld = true;
         [Tooltip("Seconds after start (or after a switch) before the panel is placed.")]
         public float placeDelay = 0.6f;
 
         [Header("Top-left")]
-        [Tooltip("Pin the hints to the top-left of the view (used when fixedInWorld is off).")]
+        [Tooltip("Pin to the top-left of the view (when fixedInWorld is off).")]
         public bool pinTopLeft = true;
         [Tooltip("Degrees from the view centre.")]
         public float cornerLeft = 30f, cornerUp = 18f;
@@ -76,7 +76,7 @@ namespace Stardust
             LeftAlign();
         }
 
-        // place once, then again whenever the rig is rescaled or moved (role switch)
+        // place once, again after each switch
         System.Collections.IEnumerator KeepFixed()
         {
             LeftAlign();
@@ -90,18 +90,31 @@ namespace Stardust
             {
                 yield return null;
                 if (Mathf.Abs(Rig - rig) < 0.01f && (root.position - rootPos).sqrMagnitude < 0.01f) continue;
-                transform.localScale = Vector3.zero;   // hidden until placed again
-                // wait until the switch has settled
-                do
+                // follow the head while the rig changes, then place again
+                float still = 0f;
+                while (still < 0.3f)
                 {
+                    FollowHead();
+                    yield return null;
+                    bool moved = Mathf.Abs(Rig - rig) > 0.001f || (root.position - rootPos).sqrMagnitude > 1e-4f;
                     rig = Rig;
                     rootPos = root.position;
-                    yield return new WaitForSeconds(0.15f);
-                } while (Mathf.Abs(Rig - rig) > 0.001f || (root.position - rootPos).sqrMagnitude > 1e-4f);
+                    still = moved ? 0f : still + Time.deltaTime;
+                }
                 PlaceFixed();
                 rig = Rig;
                 rootPos = root.position;
             }
+        }
+
+        void FollowHead()
+        {
+            var fwd = Vector3.ProjectOnPlane(head.forward, Vector3.up);
+            var yaw = Quaternion.LookRotation(fwd.sqrMagnitude > 1e-4f ? fwd : Vector3.forward, Vector3.up);
+            var rot = yaw * Quaternion.Euler(-8f, -18f, 0f);
+            float dist = _offset.z > 0.05f ? _offset.z : 0.8f;
+            transform.localScale = _scale * Rig * pinnedScale;
+            transform.SetPositionAndRotation(head.position + rot * new Vector3(0f, 0f, dist * Rig), rot);
         }
 
         void PlaceFixed()
@@ -116,20 +129,20 @@ namespace Stardust
             transform.rotation = rot;
         }
 
-        // closest spot to (cornerLeft, cornerUp) where the text covers no asteroid or island
+        // nearest spot to the corner that covers no asteroid or island
         void FreeSpot(Quaternion yaw, float dist, out float left, out float up)
         {
             left = cornerLeft;
             up = cornerUp;
             var inv = Quaternion.Inverse(yaw);
 
-            // text size in degrees (the text grows right and down from its top-left corner)
+            // text size in degrees (grows right and down from the top-left)
             float w = 40f, h = 18f;
             var tm = GetComponentInChildren<TextMesh>();
             var mr = tm ? tm.GetComponent<Renderer>() : null;
             if (mr)
             {
-                // measured with the panel facing forward; the steps add a line or two, so leave room
+                // leave room for a line or two more
                 var lb = mr.localBounds;
                 Vector3 size = Vector3.Scale(lb.size, mr.transform.lossyScale);
                 if (size.x > 1e-4f) w = 2f * Mathf.Atan(size.x * 0.55f / dist) * Mathf.Rad2Deg;

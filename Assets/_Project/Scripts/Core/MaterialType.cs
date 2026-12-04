@@ -2,8 +2,8 @@ namespace Stardust
 {
     public enum MaterialType
     {
-        Rock,    // gold  - shell  - builds the island's ground
-        Ice,     // blue  - inside - melts into water
+        Rock,    // shell -> ground
+        Ice,     // inside -> lake
         Crystal  // core -> lotus
     }
 
